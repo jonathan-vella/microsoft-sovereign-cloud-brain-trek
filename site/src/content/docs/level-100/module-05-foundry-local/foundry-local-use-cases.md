@@ -1,12 +1,12 @@
 ---
 title: "Foundry Local use cases"
 description: "Explore foundational use cases for Foundry Local on Azure Local and Agentic Retrieval in sovereign, regulated, and disconnected sites."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 4
 ---
 
-Foundry Local on Azure Local and Agentic Retrieval in Foundry Local are preview services for local AI inference and local retrieval at the edge ([Foundry Local source](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview), [Agentic Retrieval source](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/overview)). At Level 100, the main design question is simple. Does the AI workload need to run close to private data, local operations, or a disconnected site?
+Foundry Local on Azure Local serves models; Agents and Tools with Foundry Local provides retrieval, agents, and tools. The retrieval platform is GA, while Agent Service and disconnected operations remain in preview ([Foundry Local](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview), [Agents and Tools](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/whats-new#november-2026)). The design question is whether inference and retrieval need to run near private data or local operations.
 
 The patterns below follow the capabilities Microsoft documents for both services.
 
@@ -14,7 +14,7 @@ The patterns below follow the capabilities Microsoft documents for both services
 
 Regulated teams often need to search policies, procedures, audit evidence, and operational records without moving sensitive content into a public cloud service. Agentic Retrieval can ingest on-premises sources, index them into collections, and return answers with citations. Foundry Local on Azure Local can provide the local model endpoint for those answers.
 
-The sovereignty reason is data control. Ingested documents, embeddings, agent configurations, and conversation threads stay in the on-premises infrastructure within the customer's network boundaries according to the Agentic Retrieval overview ([source](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/overview#data-on-premises-versus-cloud)).
+The sovereignty reason is data control. Documents, embeddings, agent configurations, and conversations are stored on premises. Configured external model endpoints or MCP tools can receive content, so check the complete request path before claiming no data leaves the site ([source](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/overview#data-on-premises-versus-cloud)).
 
 This pattern fits foundational scenarios such as:
 
@@ -59,9 +59,11 @@ The sovereignty reason is privacy and traceability. The answer should point back
 
 Foundry Local on Azure Local and Agentic Retrieval are not the default answer for every AI use case. Consider a cloud-hosted service when the data is already approved for cloud processing, the site has reliable connectivity, and the team does not need local operations. Consider a simpler search system when users only need keyword lookup, not generated answers.
 
-Because both services are in preview, production planning should include preview terms, support expectations, deployment access, and a path to update the design when the services change.
+Production planning should record support terms and feature-specific status. Agent Service and disconnected Agents and Tools operations remain in preview ([Learn](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/overview)).
 
 ## Sources
+
+- [What's new](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/whats-new)
 
 - [What is Foundry Local on Azure Local?](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview)
 - [What's new in Foundry Local on Azure Local](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/whats-new)

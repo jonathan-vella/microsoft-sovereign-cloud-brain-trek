@@ -1,7 +1,7 @@
 ---
 title: "Arc cost optimization"
 description: "Plan Azure Arc cost ownership with free control-plane capabilities, paid layered services, Windows Server licensing, ESU, and governance controls."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 4
 ---
@@ -28,7 +28,7 @@ For prices, link customers to current pricing pages instead of copying numbers i
 
 ## Treat linked services as the main cost driver
 
-The Cloud Adoption Framework cost governance page for Arc-enabled servers is deprecated and scheduled for removal on October 30, 2026, but it clearly states the cost boundary: Arc control-plane functionality is provided at no extra cost, while Azure services used with Arc-enabled servers incur costs according to their usage ([Learn](https://learn.microsoft.com/azure/cloud-adoption-framework/scenarios/hybrid/arc-enabled-servers/eslz-cost-governance)). The deprecation is a documentation lifecycle note, not a product retirement.
+Use the current [Arc pricing overview](https://learn.microsoft.com/azure/azure-arc/overview#pricing): Arc control-plane functionality has no extra charge, while attached Azure services are billed by usage. The former CAF page's October 30, 2026 removal date was a documentation notice, not an Arc product retirement.
 
 Common linked services include:
 
@@ -107,7 +107,13 @@ Monthly reviews should focus on changes:
 
 The outcome of the review should be a small set of actions, not a dashboard screenshot. Good actions include removing duplicate agents, reducing noisy logs, fixing tags, splitting workspaces by retention need, and retiring servers that are connected only because no one owns the shutdown decision.
 
+:::caution[Arc-enabled SCVMM retirement]
+New-customer onboarding stopped in October 2026. Existing Arc-enabled SCVMM deployments remain supported until September 2029, with no new capabilities. This doesn't retire on-premises SCVMM or Azure Arc-enabled servers. For guest management, assess Arc-enabled servers; for Azure VM lifecycle operations, follow Microsoft's transition guidance ([Learn](https://learn.microsoft.com/azure/azure-arc/system-center-virtual-machine-manager/transition-guidance)).
+:::
+
 ## Sources
+
+- [Transition guidance](https://learn.microsoft.com/azure/azure-arc/system-center-virtual-machine-manager/transition-guidance)
 
 - [Azure Arc overview](https://learn.microsoft.com/azure/azure-arc/overview#pricing)
 - [Cost governance for Azure Arc-enabled servers](https://learn.microsoft.com/azure/cloud-adoption-framework/scenarios/hybrid/arc-enabled-servers/eslz-cost-governance)

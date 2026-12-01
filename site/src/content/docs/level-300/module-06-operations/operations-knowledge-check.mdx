@@ -1,7 +1,7 @@
 ---
 title: "Operations knowledge check"
 description: "Check your ability to operate sovereign estates with Azure Monitor, Azure Local, Arc, Sentinel, and support controls."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 10
 ---
@@ -149,18 +149,20 @@ A is correct because the [AKS on Azure Local log collection](https://learn.micro
 
 An architect is writing an operations runbook for Azure Local disconnected operations with AKS. Which statement should remain in the runbook?
 
-- A) Azure Local disconnected operations require Azure Local 2602 or later, while AKS on Azure Local with disconnected operations remains preview.
-- B) AKS on Azure Local disconnected operations are generally available whenever Azure Local disconnected operations are enabled.
+- A) Azure Local disconnected operations require 2602 or later; disconnected AKS is GA from release 2609.
+- B) Enabling disconnected operations automatically deploys and upgrades every AKS workload.
 - C) Azure Monitor cloud workbooks continue to work normally during a complete disconnect.
 - D) Support logs can always be sent to Microsoft without recovering network connectivity.
 
 <KnowledgeCheck answer="A" reference="/level-300/module-06-operations/observability-stack/">
 
-A is correct because Azure Local disconnected operations require [Azure Local 2602 or later](https://learn.microsoft.com/azure/azure-local/manage/disconnected-operations-overview), and [AKS on Azure Local with disconnected operations](https://learn.microsoft.com/azure/aks-hybrid-edge/local/disconnected-operations/overview) is still preview. B incorrectly promotes AKS disconnected support to GA. C overstates cloud monitoring during a disconnect. D is wrong because the AKS log collection page says to recover the network first if the environment is disconnected and logs must be sent to Microsoft Support.
+A is correct according to the [platform requirements](https://learn.microsoft.com/azure/azure-local/manage/disconnected-operations-overview) and [2609 release notes](https://learn.microsoft.com/azure/azure-local/manage/disconnected-operations-whats-new#features-and-improvements-in-2609). B invents automatic workload deployment. C overstates cloud monitoring. D ignores the network path needed to send support logs.
 
 </KnowledgeCheck>
 
 ## Sources
+
+- [What's new in disconnected operations](https://learn.microsoft.com/azure/azure-local/manage/disconnected-operations-whats-new)
 
 - [Azure Monitor Agent overview](https://learn.microsoft.com/azure/azure-monitor/agents/azure-monitor-agent-overview)
 - [Data collection rules in Azure Monitor](https://learn.microsoft.com/azure/azure-monitor/essentials/data-collection-rule-overview)

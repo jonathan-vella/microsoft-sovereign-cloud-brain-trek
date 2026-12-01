@@ -1,7 +1,7 @@
 ---
 title: "Module 2: Azure Arc at scale"
 description: "Design Azure Arc operations at scale, including gateway connectivity, policy governance, enterprise onboarding, and cost controls."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 module:
   duration: "60-90 minutes"
   objectives:
@@ -31,7 +31,13 @@ Key terms you will use:
 | Machine configuration | The Azure Policy feature that audits or configures operating system settings on Azure and Arc-enabled machines. It was formerly called Guest Configuration. |
 | Custom location | An Azure resource that maps a deployment target to a private cloud or Arc-enabled Kubernetes cluster. |
 
+:::caution[Arc-enabled SCVMM retirement]
+New-customer onboarding stopped in October 2026. Existing Arc-enabled SCVMM deployments remain supported until September 2029, with no new capabilities. This doesn't retire on-premises SCVMM or Azure Arc-enabled servers. For guest management, assess Arc-enabled servers; for Azure VM lifecycle operations, follow Microsoft's transition guidance ([Learn](https://learn.microsoft.com/azure/azure-arc/system-center-virtual-machine-manager/transition-guidance)).
+:::
+
 ## Sources
+
+- [Transition guidance](https://learn.microsoft.com/azure/azure-arc/system-center-virtual-machine-manager/transition-guidance)
 
 - [Azure Arc overview](https://learn.microsoft.com/azure/azure-arc/overview)
 - [Simplify network configuration requirements with Azure Arc gateway](https://learn.microsoft.com/azure/azure-arc/servers/arc-gateway)

@@ -1,24 +1,24 @@
 ---
 title: "Foundry Local deployment"
 description: "Plan Foundry Local on Azure Local deployment requirements, model runtime choices, authentication, and ingress exposure."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 2
 ---
 
-Foundry Local on Azure Local serves AI models from an Arc-enabled Kubernetes cluster on Azure Local. The service is in preview, and deployment access is available by request during preview ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview)).
+Foundry Local on Azure Local serves AI models from an Arc-enabled Kubernetes cluster on Azure Local. Use the current deployment prerequisites rather than the former request-only preview process ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview)).
 
-![Azure Local and AKS Arc cluster running Foundry Local inference beside Agentic Retrieval services for ingestion, collections, agents, MCP, and chat.](/images/level-200/foundry-local-agentic-retrieval-2026.svg)
+![Azure Local and AKS Arc cluster running Foundry Local inference beside Agentic Retrieval services for ingestion, collections, agents, MCP, and chat.](/images/level-200/foundry-local-agentic-retrieval-2026-12.svg)
 
 ## Deployment shape
 
-Foundry Local is an Azure Arc extension. It installs an inference operator that reconciles Kubernetes resources for model serving. The `Model` custom resource defines model metadata, and the `ModelDeployment` custom resource defines runtime intent such as replicas, compute target, endpoint exposure, and authentication ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview#architecture-summary)).
+Foundry Local installs an inference operator for model serving. Use `spec.model.assetId` for catalog models and a `Model` resource for registered BYO models. `ModelDeployment` defines replicas, endpoint exposure, and authentication. All ModelDeployments must reside in the operator release namespace, normally `foundry-local-operator` ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/how-to-update-arc-extension)).
 
 Applications call OpenAI-compatible endpoints exposed through the cluster. Foundry Local can serve catalog models or custom models from your own registry. It also syncs model catalog metadata into the cluster so teams can discover supported models consistently.
 
 Plan the deployment in this order:
 
-1. Confirm preview access, Azure subscription, Entra permissions, and AKS Arc permissions.
+1. Confirm Azure subscription, Entra permissions, and AKS Arc permissions.
 2. Build the Azure Local and AKS Arc baseline.
 3. Add worker pools sized for the selected models and runtimes.
 4. Install networking, certificate, and Gateway API dependencies.
@@ -40,11 +40,11 @@ Worker nodes must meet the model plan, not only the extension minimum. The docum
 | Model cache | 100 GiB PVC default | Increase for larger models and multiple replicas. |
 | Disconnected Azure Local | Disconnected Operations 2604.3.0 or later | Import expansion packs and model artifacts before deployment. |
 
-Foundry Local is available as an Azure Arc extension in 18 regions, including East US, West Europe, UK South, Japan East, and Australia East. Check the current region list before deployment because preview availability can change ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview#supported-regions)).
+Foundry Local is available as an Azure Arc extension in the regions listed in the current overview, including East US, West Europe, UK South, Japan East, and Australia East. Check the current region list before deployment because availability can change ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview#supported-regions)).
 
 ## Runtime selection
 
-Foundry Local supports ONNX Runtime through ONNX-GenAI and vLLM for generative inference. The catalog model usually determines the runtime. For custom models, set the runtime in the `ModelDeployment` spec. The default is `onnx-genai` ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/concept-inference-runtimes)).
+Foundry Local supports ONNX-GenAI and vLLM for generative inference. Catalog assets and registered BYO models determine runtime and compute; any values in the deployment must match. Inline BYO generative deployments must explicitly set both. Don't rely on an implicit `onnx-genai` default ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/concept-inference-runtimes)).
 
 | Runtime | Hardware | Best fit | Constraints |
 | --- | --- | --- | --- |
@@ -67,7 +67,7 @@ Foundry Local validates GPU compatibility during deployment and returns an error
 
 ## Model deployment resources
 
-A production deployment should keep model metadata, model deployment intent, and client routing separate. Use the `Model` resource to declare what model is available. Use the `ModelDeployment` resource to declare how it runs.
+A production deployment should separate model identity, deployment intent, and routing. Catalog deployments require a unique asset ID, not the old `spec.model.catalog` name/version block. Registered BYO models use a `Model` resource ([upgrade and manifest guidance](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/how-to-update-arc-extension)).
 
 Design each `ModelDeployment` with these fields in mind:
 
@@ -100,6 +100,7 @@ Disconnected design changes the operational checklist. You must stage expansion 
 
 ## Sources
 
+- [Update the Foundry Local Azure Arc extension](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/how-to-update-arc-extension)
 - [What is Foundry Local on Azure Local?](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview)
 - [Requirements for Foundry Local on Azure Local](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/concept-requirements)
 - [Inference runtimes in Foundry Local on Azure Local](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/concept-inference-runtimes)

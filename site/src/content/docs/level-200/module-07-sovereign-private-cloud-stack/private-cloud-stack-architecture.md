@@ -1,7 +1,7 @@
 ---
 title: "Private cloud stack architecture"
 description: "Design the Sovereign Private Cloud stack across Azure Local deployment types, Microsoft 365 Local, GitHub Enterprise Local, Foundry Local, and Agentic Retrieval."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 1
 ---
@@ -41,7 +41,7 @@ flowchart TB
   Platform --> Hardware
 ```
 
-Treat the diagram as a placement model, not a deployment recipe. Microsoft 365 Local runs on Azure Local Premier Solutions through a certified solution partner. GitHub Enterprise Local runs GitHub Enterprise Server as a prebuilt virtual appliance on Azure Local and is currently preview ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview)). Foundry Local on Azure Local runs as a preview Azure Arc extension on an Arc-enabled Kubernetes cluster ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview)). Agentic Retrieval is also preview and runs as an Azure Arc-enabled Kubernetes extension. Microsoft renamed Edge RAG enabled by Azure Arc to Agentic Retrieval in June 2026 ([Learn](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/whats-new#june-2026)).
+Treat the diagram as a placement model, not a deployment recipe. Microsoft 365 Local runs on Azure Local Premier Solutions through a certified solution partner. GitHub Enterprise Local runs GitHub Enterprise Server as a prebuilt virtual appliance on Azure Local and is generally available ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview)). Foundry Local on Azure Local runs as an Azure Arc extension on an Arc-enabled Kubernetes cluster ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview)). The Agents and Tools extension provides Agentic Retrieval. Its platform is GA, while Agent Service and disconnected operations remain in preview ([Learn](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/whats-new#november-2026)). Microsoft renamed Edge RAG enabled by Azure Arc to Agents and Tools with Foundry Local ([Learn](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/whats-new#june-2026)).
 
 ## Choose the connectivity model first
 
@@ -63,7 +63,7 @@ Azure Local supports hyperconverged, disaggregated, multi-rack, and small form f
 | --- | --- | --- |
 | Hyperconverged | 1 to 16 machines. Rack-aware clusters support up to 8 machines. | General-purpose VMs, AKS, SQL Server, Azure Virtual Desktop, Microsoft 365 Local, GitHub Enterprise Local, AI workloads, Foundry Local, and Azure IoT Operations where supported. |
 | Disaggregated | 1 to 64 machines with SAN storage. | Workloads that need compute and storage to scale independently. Microsoft 365 Local and GitHub Enterprise Local are supported. |
-| Multi-rack | Up to 128 nodes per instance. | Rack-scale environments with integrated compute, storage, and networking. The deployment-type table does not list Microsoft 365 Local or GitHub Enterprise Local as supported on multi-rack. |
+| Multi-rack | Hundreds of machines per instance. | Rack-scale environments with integrated compute, storage, and networking. The deployment-type table does not list Microsoft 365 Local or GitHub Enterprise Local as supported on multi-rack. |
 | Small form factor | Compact edge appliance. | Space and power-constrained sites. The deployment-type table lists AI workloads and Foundry Local as preview on small form factor, but not Microsoft 365 Local or GitHub Enterprise Local. |
 
 For Microsoft 365 Local and GitHub Enterprise Local, plan on hyperconverged or disaggregated Azure Local. The deployment-type table lists both workloads as supported only on those two deployment types ([Learn](https://learn.microsoft.com/azure/azure-local/plan/find-your-deployment-type#workload-availability-by-deployment-type)).
@@ -72,17 +72,17 @@ For Microsoft 365 Local and GitHub Enterprise Local, plan on hyperconverged or d
 
 Microsoft's connected operations overview says Azure Local deployment options scale "from one node to thousands of nodes" ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/azure-local/connected-operations-overview)). The April 27, 2026 Microsoft blog says Azure Local now scales to thousands of servers within a single sovereign environment ([Microsoft Blog](https://blogs.microsoft.com/blog/2026/04/27/microsoft-sovereign-private-cloud-scales-to-thousands-of-nodes-with-azure-local/)). Use that statement for aggregate sovereign-environment or fleet scale.
 
-Do not turn "thousands of nodes" into a single-instance limit. The single-instance limits remain 16 machines for hyperconverged, 64 machines for disaggregated, and 128 nodes for multi-rack. At architecture review, state both numbers together so platform, network, and facilities teams do not size one giant cluster when the design needs a managed fleet of Azure Local instances.
+Do not turn "thousands of nodes" into a single-instance limit. The single-instance limits remain 16 machines for hyperconverged, 64 machines for disaggregated, and hundreds of machines for multi-rack. At architecture review, state both numbers together so platform, network, and facilities teams do not size one giant cluster when the design needs a managed fleet of Azure Local instances.
 
 ## Place the services by control boundary
 
 Microsoft 365 Local gives customers core productivity workloads on customer-owned Azure Local infrastructure. The service includes Exchange Server, SharePoint Server, and Skype for Business Server Subscription Editions. Learn states that Microsoft 365 Local is generally available and supports hybrid and fully disconnected deployments ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/m365-local/microsoft-365-local-overview)). Use it when productivity data and operations must stay inside the private-cloud boundary.
 
-GitHub Enterprise Local gives developers a self-hosted GitHub Enterprise Server environment on Azure Local. Learn labels GitHub Enterprise Local as preview and describes it as a prebuilt virtual appliance for source code management, pull requests, issues, Actions with self-hosted runners, Packages, and Advanced Security ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview)). State only those capabilities unless you verify more in GitHub Enterprise Server documentation for the target version.
+GitHub Enterprise Local gives developers a self-hosted GitHub Enterprise Server environment on Azure Local. Learn labels GitHub Enterprise Local as generally available and describes it as a prebuilt virtual appliance for source code management, pull requests, issues, Actions with self-hosted runners, Packages, and Advanced Security ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview)). State only those capabilities unless you verify more in GitHub Enterprise Server documentation for the target version.
 
-Foundry Local on Azure Local provides local model inference through an Arc-enabled Kubernetes cluster. It is preview and supports ONNX-GenAI for CPU or GPU deployments and vLLM for GPU-only generative AI deployments ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview)). Use it when inference must run near data sources or inside the disconnected boundary.
+Foundry Local on Azure Local provides local model inference through an Arc-enabled Kubernetes cluster. It supports ONNX-GenAI for CPU or GPU deployments and vLLM for GPU-only generative AI deployments ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview)). Use it when inference must run near data sources or inside the disconnected boundary.
 
-Agentic Retrieval adds the RAG and agent layer. It combines local knowledge sources, collections, an agents runtime, a built-in MCP server, and a local chat experience. Learn states that all customer content, including ingested documents, embeddings, agent configurations, and conversation threads, stays on the on-premises infrastructure within customer-defined network boundaries ([Learn](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/overview#data-on-premises-versus-cloud)). Use it when teams need grounded assistants over local content, not only raw inference endpoints.
+Agents and Tools adds retrieval, collections, Agent Service, Indexed Sources MCP, and local chat. Local storage keeps ingested documents, embeddings, agent configurations, and conversations on premises. External model endpoints, MCP tools, or connected sources can receive content; review those connections before claiming an entirely local data path ([Learn](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/overview#data-on-premises-versus-cloud)).
 
 ## Architecture checklist
 
@@ -96,7 +96,11 @@ Use these questions before you pick hardware or write a statement of work.
 | Which identity, PKI, and DNS services are authoritative inside the boundary? | Disconnected operations depend on local identity, certificate, and name-resolution planning. |
 | Which AI layer is required? | Foundry Local serves models. Agentic Retrieval adds ingestion, vector search, agents, and the MCP server. |
 
+Current [Azure Local scalability guidance](https://learn.microsoft.com/azure/azure-local/scalability-deployments#multi-rack-deployments) describes hundreds of machines per multi-rack instance. Size the validated deployment rather than carrying forward the older 128-node planning figure.
+
 ## Sources
+
+- [Scalability deployments](https://learn.microsoft.com/azure/azure-local/scalability-deployments)
 
 - [What is Sovereign Private Cloud?](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/overview/sovereign-private-cloud)
 - [Connected operations overview](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/azure-local/connected-operations-overview)

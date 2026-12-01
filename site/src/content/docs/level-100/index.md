@@ -1,7 +1,7 @@
 ---
 title: "Level 100: Foundation"
 description: "Foundational concepts for Microsoft Sovereign Cloud: digital sovereignty, the three deployment models, Azure Local, Azure Arc, Foundry Local, and Microsoft 365 Local."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   label: Overview
   order: 4
@@ -21,7 +21,7 @@ Modules 1 and 2 give you the concepts that the product modules build on, so take
 modules 3 to 6 in any order, but module 3 helps with modules 5 and 6 because both run on Azure Local.
 
 :::note[Preview products]
-Foundry Local on Azure Local and Agentic Retrieval (formerly Edge RAG) are in preview
+The Agents and Tools platform is GA; Agent Service and disconnected operations remain in preview
 ([Foundry Local on Azure Local](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview),
 [Agentic Retrieval](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/whats-new)). Module 5
 marks preview features where they appear.

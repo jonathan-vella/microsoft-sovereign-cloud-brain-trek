@@ -1,7 +1,7 @@
 ---
 title: "Module 5: Foundry Local"
 description: "Foundational overview of Foundry Local on Azure Local and Agentic Retrieval for local AI inference and retrieval at the edge."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 module:
   duration: "35-45 minutes"
   objectives:
@@ -18,7 +18,7 @@ sidebar:
   order: 5
 ---
 
-Foundry Local on Azure Local brings AI inference to Azure Local infrastructure through an Azure Arc extension on Arc-enabled Kubernetes. Agentic Retrieval in Foundry Local adds local retrieval, collections, agents, a built-in Model Context Protocol (MCP) server, and a chat experience. Both Foundry Local on Azure Local and Agentic Retrieval in Foundry Local are in preview ([Foundry Local source](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview), [Agentic Retrieval source](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/overview)).
+Foundry Local on Azure Local brings AI inference to Azure Local infrastructure through an Azure Arc extension on Arc-enabled Kubernetes. Agentic Retrieval in Foundry Local adds local retrieval, collections, agents, a built-in Model Context Protocol (MCP) server, and a chat experience. The Agents and Tools platform is GA, while Agent Service and disconnected operations remain in preview ([Foundry Local source](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview), [Agentic Retrieval source](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/overview)).
 
 This module starts with vendor-neutral retrieval-augmented generation (RAG) concepts, then maps those concepts to the current Microsoft services. You will see how Foundry Local on Azure Local supplies model endpoints, how Agentic Retrieval uses those endpoints for grounded answers, and why a sovereign private cloud design may place AI processing next to regulated or disconnected data.
 

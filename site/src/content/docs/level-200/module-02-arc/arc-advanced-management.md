@@ -1,7 +1,7 @@
 ---
 title: "Arc advanced management"
 description: "Plan advanced Azure Arc management with Arc gateway, resource bridge, Windows Server benefits, Update Manager, and Arc data services."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 1
 ---
@@ -72,7 +72,13 @@ Remove these old design assumptions from proposals and runbooks:
 | Azure Arc-enabled PostgreSQL server | It retired in July 2025. Use Azure Database for PostgreSQL Flexible Server when that service fits the workload ([Learn](https://learn.microsoft.com/azure/azure-arc/data/what-is-azure-arc-enabled-postgresql)). |
 | Grafana and OpenSearch dashboards for Arc-enabled SQL Managed Instance | They were removed for Arc-enabled SQL Managed Instance. Use supported monitoring paths instead ([Learn](https://learn.microsoft.com/azure/azure-arc/data/release-notes#august-2025)). |
 
+:::caution[Arc-enabled SCVMM retirement]
+New-customer onboarding stopped in October 2026. Existing Arc-enabled SCVMM deployments remain supported until September 2029, with no new capabilities. This doesn't retire on-premises SCVMM or Azure Arc-enabled servers. For guest management, assess Arc-enabled servers; for Azure VM lifecycle operations, follow Microsoft's transition guidance ([Learn](https://learn.microsoft.com/azure/azure-arc/system-center-virtual-machine-manager/transition-guidance)).
+:::
+
 ## Sources
+
+- [Transition guidance](https://learn.microsoft.com/azure/azure-arc/system-center-virtual-machine-manager/transition-guidance)
 
 - [Simplify network configuration requirements with Azure Arc gateway](https://learn.microsoft.com/azure/azure-arc/servers/arc-gateway)
 - [Simplify network configuration requirements with Azure Arc Gateway](https://learn.microsoft.com/azure/azure-arc/kubernetes/arc-gateway-simplify-networking)

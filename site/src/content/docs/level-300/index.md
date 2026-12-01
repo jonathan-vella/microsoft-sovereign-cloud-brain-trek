@@ -1,7 +1,7 @@
 ---
 title: "Level 300: Advanced"
 description: "Architect-level design for Microsoft Sovereign Cloud: Azure Local at scale, Sovereign Landing Zone, Foundry Local in production, Zero Trust, operations, and industry patterns."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   label: Overview
   order: 6
@@ -22,19 +22,26 @@ Kubernetes resources, so read access to a lab helps but is not required.
 
 | Topic | What you design | Status to plan around |
 |---|---|---|
-| Azure Local | Fleets of instances, multi-site, networking, certificates, disconnected operations | Disconnected operations are GA from 2602; AKS under disconnected operations is preview ([Learn](https://learn.microsoft.com/azure/azure-local/manage/disconnected-operations-overview)) |
+| Azure Local | Fleets of instances, multi-site, networking, certificates, disconnected operations | Disconnected operations are GA from 2602; AKS under disconnected operations is generally available ([Learn](https://learn.microsoft.com/azure/azure-local/manage/disconnected-operations-whats-new#features-and-improvements-in-2609)) ([Learn](https://learn.microsoft.com/azure/azure-local/manage/disconnected-operations-overview)) |
 | Sovereign Landing Zone | Management groups, Level 1 to 3 controls, accelerators | The `Microsoft.Sovereign` resource provider is at API version 2025-02-27-preview ([Learn](https://learn.microsoft.com/azure/templates/microsoft.sovereign/landingzoneaccounts)) |
-| Foundry Local | Multi-node inference, routing, model lifecycle | Foundry Local on Azure Local and Agentic Retrieval (formerly Edge RAG) are preview ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview)) |
+| Foundry Local | Multi-node inference, routing, model lifecycle | The Agents and Tools platform is GA; Agent Service and disconnected operations remain in preview ([Learn](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/whats-new#november-2026)) |
 | Zero Trust | Seven technology pillars, including SecOps | Current adoption model ([Learn](https://learn.microsoft.com/security/zero-trust/deploy/overview)) |
 | Operations and industries | Telemetry with residency, incident response, DORA and government clouds | Microsoft Ireland Operations Limited is a DORA critical ICT third-party provider ([Learn](https://learn.microsoft.com/compliance/dora/dora-what-is-dora)) |
 
 :::note[Fleet scale and instance size]
 Azure Local connected operations scale from one node to thousands of nodes across many instances. A single instance
-still has a maximum of 16 machines (hyperconverged), 64 (disaggregated), or 128 nodes (multi-rack)
+still has a maximum of 16 machines (hyperconverged), 64 (disaggregated), or hundreds of machines (multi-rack)
 ([connected operations overview](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/azure-local/connected-operations-overview)).
 :::
 
+Current [Azure Local scalability guidance](https://learn.microsoft.com/azure/azure-local/scalability-deployments#multi-rack-deployments) describes hundreds of machines per multi-rack instance. Size the validated deployment rather than carrying forward the older 128-node planning figure.
+
 ## Sources
+
+- [What's new](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/whats-new)
+- [Scalability deployments](https://learn.microsoft.com/azure/azure-local/scalability-deployments)
+
+- [What's new in disconnected operations](https://learn.microsoft.com/azure/azure-local/manage/disconnected-operations-whats-new)
 
 - [What is Microsoft Sovereign Cloud?](https://learn.microsoft.com/azure/azure-sovereign-clouds/microsoft-sovereign-cloud)
 - [Connected operations for Azure Local](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/azure-local/connected-operations-overview)

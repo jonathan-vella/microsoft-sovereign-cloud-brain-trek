@@ -1,7 +1,7 @@
 ---
 title: Resources
 description: "Curated Microsoft Learn hubs and reference pages for Microsoft Sovereign Cloud training."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 7
 ---
@@ -14,7 +14,7 @@ Use these Microsoft sources when you need current product documentation, archite
 |---|---|
 | [What is Microsoft Sovereign Cloud?](https://learn.microsoft.com/azure/azure-sovereign-clouds/microsoft-sovereign-cloud) | Start here for the current name, deployment models, and portfolio components. |
 | [What is Sovereign Public Cloud?](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/overview-sovereign-public-cloud) | Understand the public cloud model, sovereignty controls, Data Guardian, External Key Management, and policy guardrails. |
-| [What is Sovereign Private Cloud?](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/overview/sovereign-private-cloud) | Review the private cloud stack for Azure Local, Microsoft 365 Local, GitHub Enterprise Local ([preview](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview)), and Foundry Local on Azure Local. |
+| [What is Sovereign Private Cloud?](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/overview/sovereign-private-cloud) | Review the private cloud stack for Azure Local, Microsoft 365 Local, GitHub Enterprise Local ([generally available](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview)), and Foundry Local on Azure Local. |
 | [National Partner Clouds](https://learn.microsoft.com/azure/azure-sovereign-clouds/partner/overview-national-partner-clouds) | Compare local partner-operated clouds such as Bleu in France and Delos Cloud in Germany. |
 | [Sovereign Landing Zone](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/overview-sovereign-landing-zone) | Learn how SLZ extends Azure landing zones with sovereign policy and management group patterns. |
 | [What are the European digital commitments?](https://learn.microsoft.com/azure/azure-sovereign-clouds/european-digital-commitments) | Review Microsoft's five European commitments, including the Digital Resilience Promise and capacity commitments. |
@@ -25,7 +25,7 @@ Use these Microsoft sources when you need current product documentation, archite
 | Resource | What to use it for |
 |---|---|
 | [What is Data Guardian?](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/data-guardian) | Understand monitored Microsoft personnel access and tamper-evident logging for EU and EFTA operational oversight. |
-| [What is External Key Management?](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/external-key-management) | Compare Managed HSM key sovereignty with Managed HSM External Key Management, which is in preview. |
+| [What is External Key Management?](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/external-key-management) | Compare Managed HSM key sovereignty with generally available Managed HSM External Key Management. |
 | [Sovereign Control Panel](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/sovereign-control-panel) | Review the Discover, Control, and Act model for public cloud sovereignty posture management. |
 | [What is Azure Key Vault Managed HSM?](https://learn.microsoft.com/azure/key-vault/managed-hsm/overview) | Learn how Managed HSM provides single-tenant HSM key protection with FIPS 140-3 Level 3 validation. |
 
@@ -39,15 +39,15 @@ Use these Microsoft sources when you need current product documentation, archite
 | [Azure Arc overview](https://learn.microsoft.com/azure/azure-arc/overview) | Understand Azure Arc resource projection, governance, Kubernetes, servers, and Azure data services outside Azure. |
 | [Release notes for Azure Arc-enabled data services](https://learn.microsoft.com/azure/azure-arc/data/release-notes) | Check retired Arc data services features, including Azure Arc-enabled PostgreSQL server and indirect connectivity mode. |
 | [What is Microsoft 365 Local?](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/m365-local/microsoft-365-local-overview) | Learn how Exchange Server, SharePoint Server, and Skype for Business Server run on Azure Local. |
-| [What is GitHub Enterprise Local? (preview)](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview) | Review the preview option for running GitHub Enterprise Server on Azure Local in connected or disconnected environments. |
+| [What is GitHub Enterprise Local?](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview) | Review the generally available option for running GitHub Enterprise Server on Azure Local in connected or disconnected environments. |
 
 ## Local AI and Agentic Retrieval
 
 | Resource | What to use it for |
 |---|---|
 | [What is Foundry Local on Azure Local?](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview) | Plan local model inference on Azure Local through an Arc-enabled Kubernetes extension. |
-| [What is Agentic Retrieval in Agents and Tools with Foundry Local?](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/overview) | Understand the preview platform for local agentic retrieval, knowledge sources, chat, and MCP tools. |
-| [What's new in Agentic Retrieval in Foundry Local](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/whats-new) | Track Agentic Retrieval (formerly Edge RAG) platform changes. |
+| [What is Agentic Retrieval in Agents and Tools with Foundry Local?](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/overview) | Understand the platform for local retrieval, knowledge sources, chat, and MCP tools. |
+| [What's new in Agentic Retrieval in Foundry Local](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/whats-new) | Track Agentic Retrieval in Agents and Tools platform changes. |
 
 ## Security, identity, and compliance
 
@@ -94,7 +94,7 @@ Use these Microsoft sources when you need current product documentation, archite
 - [Azure Arc overview](https://learn.microsoft.com/azure/azure-arc/overview)
 - [Release notes for Azure Arc-enabled data services](https://learn.microsoft.com/azure/azure-arc/data/release-notes)
 - [What is Microsoft 365 Local?](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/m365-local/microsoft-365-local-overview)
-- [What is GitHub Enterprise Local? (preview)](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview)
+- [What is GitHub Enterprise Local?](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview)
 - [What is Foundry Local on Azure Local?](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview)
 - [What is Agentic Retrieval in Agents and Tools with Foundry Local?](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/overview)
 - [What's new in Agentic Retrieval in Foundry Local](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/whats-new)

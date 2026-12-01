@@ -1,7 +1,7 @@
 ---
 title: Sovereign Private Cloud
 description: "Learn how Sovereign Private Cloud uses Azure Local, Microsoft 365 Local, GitHub Enterprise Local, and Foundry Local in customer-operated environments."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 3
 ---
@@ -14,7 +14,7 @@ For a comparison of all three models, see [sovereign cloud models](/level-100/mo
 
 Sovereign Private Cloud supports connected, intermittently connected, and disconnected operation. Connected environments use Azure for services such as centralized monitoring, lifecycle management, and policy. Intermittently connected environments keep workloads running during temporary outages. Disconnected environments run the Azure control plane and management services locally.
 
-Azure Local disconnected operations require Azure Local 2602 or later and are [generally available](https://learn.microsoft.com/azure/azure-local/manage/disconnected-operations-overview?view=azloc-2609). AKS on Azure Local with disconnected operations is still [preview](https://learn.microsoft.com/azure/aks-hybrid-edge/local/disconnected-operations/overview).
+Azure Local disconnected operations require Azure Local 2602 or later and are [generally available](https://learn.microsoft.com/azure/azure-local/manage/disconnected-operations-overview?view=azloc-2609). AKS on Azure Local with disconnected operations is [GA from release 2609](https://learn.microsoft.com/azure/aks-hybrid-edge/local/disconnected-operations/overview).
 
 ## Azure Local
 
@@ -30,15 +30,15 @@ Use it when productivity workloads must remain on-premises, including connected 
 
 ## GitHub Enterprise Local
 
-GitHub Enterprise Local is [preview](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview). It runs GitHub Enterprise Server as a self-hosted DevOps platform on Azure Local infrastructure.
+GitHub Enterprise Local is [generally available](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview). It runs GitHub Enterprise Server as a self-hosted DevOps platform on Azure Local infrastructure.
 
 Microsoft Learn describes it as a prebuilt virtual appliance on Azure Local. Repositories, metadata, artifacts, and execution remain on-premises. It supports source control, pull requests, issues, GitHub Actions with self-hosted runners, GitHub Packages, GitHub Advanced Security, audit logging, and enterprise identity integration. It can run in connected or disconnected environments.
 
 ## Foundry Local on Azure Local
 
-[Foundry Local on Azure Local](/level-100/module-05-foundry-local/) is [preview](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview). It runs AI model inference on an Arc-enabled Kubernetes cluster on Azure Local, using ONNX-GenAI and vLLM inference engines.
+[Foundry Local on Azure Local](/level-100/module-05-foundry-local/) provides [local model inference](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview). It runs AI model inference on an Arc-enabled Kubernetes cluster on Azure Local, using ONNX-GenAI and vLLM inference engines.
 
-Agentic Retrieval in Agents and Tools with Foundry Local is also [preview](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/overview). It is the current name for Edge RAG enabled by Azure Arc, and recommends Foundry Local on Azure Local as its language-model endpoint.
+Agent Service and disconnected operations remain [in preview](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/overview). The platform was formerly Edge RAG enabled by Azure Arc; Agentic Retrieval is its retrieval component. The platform recommends Foundry Local on Azure Local as its language-model endpoint.
 
 ## When this model fits
 

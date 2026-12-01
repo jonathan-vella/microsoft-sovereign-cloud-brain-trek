@@ -1,16 +1,16 @@
 ---
 title: "Performance optimization"
 description: "Choose Foundry Local runtimes, model sizes, GPU settings, routing, and context windows for production inference on Azure Local."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 2
 ---
 
-[Foundry Local on Azure Local is in preview](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview), so performance tuning starts with measurement in your cluster. Learn documents the supported runtimes, GPU planner, model caching, model parallelism, and inference-aware routing. It does not document a universal service-level objective, concurrency target, or cost formula for every model.
+Performance tuning for [Foundry Local on Azure Local](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview) starts with measurement in your cluster. Learn documents runtimes, the GPU planner, caching, model parallelism, and inference-aware routing, not a universal concurrency target or cost formula.
 
 ## Runtime decision table
 
-Foundry Local chooses the runtime for catalog models from the model catalog entry. For custom models, you set the runtime in the `ModelDeployment` spec. Use this decision table before you size nodes or GPUs.
+Foundry Local chooses the runtime for catalog models from the model catalog entry. Catalog assets and registered BYO models determine runtime and compute. Inline BYO generative deployments must set both ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/concept-inference-runtimes)). Use this decision table before you size nodes or GPUs.
 
 | Decision | ONNX-GenAI | vLLM |
 | --- | --- | --- |
@@ -25,7 +25,7 @@ ONNX-GenAI is the only documented runtime for CPU generative inference. Use it w
 
 ## Model and GPU sizing
 
-Use the Learn model reference for model-specific values, then validate with your prompts and concurrency. The reference values below are from the [vLLM runtime model reference](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/reference-models), which is part of the preview documentation.
+Use the Learn model reference for model-specific values, then validate with your prompts and concurrency. The reference values below are from the [vLLM runtime model reference](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/reference-models).
 
 | Model | Publisher | Max context length | Required GPU memory on NVIDIA A10 | Design note |
 | --- | --- | --- | --- | --- |
@@ -50,7 +50,7 @@ The planner can set or validate memory-sensitive settings such as:
 - `reasoning_parser`
 - `language_model_only`
 
-The planner does not remove the need to benchmark. It gives a memory-safe starting point. If your application needs a specific combined prompt and output limit, set `max_model_len` explicitly and test the deployment under representative traffic. If the setting does not fit the available GPU memory, deployment validation fails instead of silently reducing your requested shape.
+The planner does not remove the need to benchmark. It gives a memory-safe starting point. If you need a specific prompt and output limit, have a cluster administrator enable the required vLLM configuration channel before setting `max_model_len`. By default, `spec.env` and `spec.vllm.preferences` are accepted but omitted from generated pods ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/concept-inference-runtimes#configure-vllm-environment-variables-and-preferences)). If the setting does not fit the available GPU memory, deployment validation fails instead of silently reducing your requested shape.
 
 ## Context window for Agentic Retrieval
 

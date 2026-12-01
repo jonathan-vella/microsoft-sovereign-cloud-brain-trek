@@ -1,12 +1,12 @@
 ---
 title: "Foundry Local operations"
 description: "Operate Foundry Local and Agentic Retrieval with evaluation, monitoring, authentication, updates, disconnected operations, and support diagnostics."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 5
 ---
 
-Operating Foundry Local on Azure Local means managing Kubernetes health, model quality, authentication, gateway exposure, and preview release change. The same runbook should cover Agentic Retrieval when the two extensions are deployed together.
+Operating Foundry Local on Azure Local means managing Kubernetes health, model quality, authentication, gateway exposure, and release changes. The same runbook should cover Agentic Retrieval when the two extensions are deployed together.
 
 ## Model evaluation
 
@@ -49,7 +49,7 @@ For Agentic Retrieval with Foundry Local managed identity, assign all required r
 
 ## Updates and version tracking
 
-Foundry Local releases are tied to extension versions. Recent 2026 preview releases added multi-node support, disconnected operations, vLLM, model caching, Gateway API routing, Endpoint Picker routing, model evaluation, multi-GPU model parallelism, and service account token authentication ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/whats-new)). Track these changes by extension version because preview behavior can change before general availability.
+Foundry Local releases are tied to extension versions. Recent 2026 preview releases added multi-node support, disconnected operations, vLLM, model caching, Gateway API routing, Endpoint Picker routing, model evaluation, multi-GPU model parallelism, and service account token authentication ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/whats-new)). Track changes by extension version. For 2610, first migrate deployments into the operator namespace, upgrade from 2609, and replace saved catalog name/version references with asset IDs before resuming GitOps ([upgrade guidance](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/how-to-update-arc-extension)).
 
 Agentic Retrieval uses its own extension versions. The June 2026 `0.9.3` release renamed the product and changed the architecture by removing bundled language models. The July 2026 `0.9.5` release added ingestion reliability improvements, context compaction, NetworkPolicy enforcement checks, and disconnected improvements ([Learn](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/release-notes)).
 
@@ -71,7 +71,7 @@ Disconnected operations require stricter release management. Record which expans
 
 ## Security fixes and vulnerability response
 
-Do not assume a fixed security-fix cadence for preview extensions. Instead, monitor the current release notes. Agentic Retrieval release notes show security work in specific releases. For example, the February 2026 preview release fixed a critical Next.js denial-of-service vulnerability and a high-severity Langchain XML External Entity vulnerability ([Learn](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/release-notes#february-2026)).
+Monitor the release notes for each extension. Instead, monitor the current release notes. Agentic Retrieval release notes show security work in specific releases. For example, the February 2026 preview release fixed a critical Next.js denial-of-service vulnerability and a high-severity Langchain XML External Entity vulnerability ([Learn](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/release-notes#february-2026)).
 
 For production planning, define who reads release notes, who imports expansion packs for disconnected sites, who approves extension updates, and how fast critical fixes must be deployed after validation.
 
@@ -83,12 +83,14 @@ For production planning, define who reads release notes, who imports expansion p
 | GPU memory error | Model context length, replica count, vLLM preferences | Runtime sizing. |
 | TLS secret missing | cert-manager pods, certificates, trust-manager | Certificate management. |
 | SAT request fails | `satAuth.enabled`, `ModelDeployment` auth methods, service account RBAC | Kubernetes auth. |
-| Agentic Retrieval query returns 403 | Entra roles, collection-specific app role | Collection authorization. |
+| Agentic Retrieval query returns 403 | Azure role for the API path, or collection app-role fallback where supported | Authorization; collection roles don't constrain Azure-role callers. |
 | Evaluation fails | Model under test, judge model, pod readiness | Model availability. |
 
 End each incident review with a change to the deployment checklist, monitoring chart, or test set. If the failure came from source data quality, update the ingestion validation process rather than only the cluster runbook.
 
 ## Sources
+
+- [How to update arc extension](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/how-to-update-arc-extension)
 
 - [What's new in Foundry Local on Azure Local](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/whats-new)
 - [Troubleshoot Foundry Local on Azure Local](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/troubleshoot)

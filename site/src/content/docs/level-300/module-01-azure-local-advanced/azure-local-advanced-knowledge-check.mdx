@@ -1,7 +1,7 @@
 ---
 title: "Azure Local advanced knowledge check"
 description: "Test architect-level Azure Local decisions across scale, multi-site design, networking, certificates, and disconnected operations."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 10
 ---
@@ -21,7 +21,7 @@ A customer cites Microsoft's "thousands of nodes" statement and asks for one Azu
 
 <KnowledgeCheck answer="B" reference="/level-300/module-01-azure-local-advanced/azure-local-at-scale/">
 
-B is correct because Microsoft Learn describes connected operations as scaling from one node to thousands of nodes, and the [April 27, 2026 Microsoft blog](https://blogs.microsoft.com/blog/2026/04/27/microsoft-sovereign-private-cloud-scales-to-thousands-of-nodes-with-azure-local/) describes thousands of servers within a sovereign environment. That is fleet scale. A single instance still follows deployment-type limits such as 16, 64, or 128 nodes. A is wrong because it overstates hyperconverged scale. C and D are wrong because the fleet-scale statement is not limited to those cases.
+B is correct because Microsoft Learn describes connected operations as scaling from one node to thousands of nodes, and the [April 27, 2026 Microsoft blog](https://blogs.microsoft.com/blog/2026/04/27/microsoft-sovereign-private-cloud-scales-to-thousands-of-nodes-with-azure-local/) describes thousands of servers within a sovereign environment. That is fleet scale. A single instance still follows deployment-type limits of 16 hyperconverged machines, 64 disaggregated machines, or hundreds of machines for multi-rack. A is wrong because it overstates hyperconverged scale. C and D are wrong because the fleet-scale statement is not limited to those cases.
 
 </KnowledgeCheck>
 
@@ -147,20 +147,26 @@ C is correct because disconnected operations PKI guidance says fully disconnecte
 
 ## Question 10: AKS under disconnected operations
 
-A proposal says AKS enabled by Arc for Azure Local is generally available under disconnected operations. How should you correct it?
+A proposal says AKS on Azure Local became generally available under disconnected operations in release 2609. How should you review it?
 
 - A) Keep it. AKS under disconnected operations is generally available.
-- B) Mark it as preview under disconnected operations.
+- B) Mark AKS itself as retired.
 - C) Remove all Kubernetes references because Kubernetes cannot run on Azure Local.
 - D) Mark only Azure Local VMs as preview.
 
-<KnowledgeCheck answer="B" reference="/level-300/module-01-azure-local-advanced/azure-local-disconnected-operations/">
+<KnowledgeCheck answer="A" reference="/level-300/module-01-azure-local-advanced/azure-local-disconnected-operations/">
 
-B is correct because Microsoft labels [AKS on Azure Local with disconnected operations as preview](https://learn.microsoft.com/azure/aks-hybrid-edge/local/disconnected-operations/overview), and the disconnected operations supported-services table also marks AKS enabled by Arc for Azure Local as preview. A is wrong because it overstates status. C is wrong because Kubernetes is supported in preview under disconnected operations. D is wrong because Azure Local VMs are supported.
+A is correct: [release 2609 made disconnected AKS generally available](https://learn.microsoft.com/azure/azure-local/manage/disconnected-operations-whats-new#features-and-improvements-in-2609). B invents a retirement. C and D misstate supported workloads. Keep Arc gateway and disconnected AI preview status separate from AKS status.
 
 </KnowledgeCheck>
 
+Current [Azure Local scalability guidance](https://learn.microsoft.com/azure/azure-local/scalability-deployments#multi-rack-deployments) describes hundreds of machines per multi-rack instance. Size the validated deployment rather than carrying forward the older 128-node planning figure.
+
 ## Sources
+
+- [Scalability deployments](https://learn.microsoft.com/azure/azure-local/scalability-deployments)
+
+- [What's new in disconnected operations](https://learn.microsoft.com/azure/azure-local/manage/disconnected-operations-whats-new)
 
 - [Connected operations overview](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/azure-local/connected-operations-overview)
 - [Microsoft Sovereign Private Cloud scales to thousands of nodes with Azure Local](https://blogs.microsoft.com/blog/2026/04/27/microsoft-sovereign-private-cloud-scales-to-thousands-of-nodes-with-azure-local/)

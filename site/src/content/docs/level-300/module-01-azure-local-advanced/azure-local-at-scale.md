@@ -1,14 +1,14 @@
 ---
 title: "Azure Local at scale"
 description: "Design connected Azure Local fleets by separating fleet scale, single-instance limits, update policy, Arc governance, and rack-scale patterns."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 1
 ---
 
 Connected Azure Local keeps workloads and data on-premises while Azure provides deployment, governance, monitoring, and lifecycle operations when connectivity is available. The design question is not only how large a cluster can become. You also decide how many Azure Local instances to operate, how to group them into fault domains, and how to keep every instance inside the supported release window.
 
-Microsoft Learn describes connected operations as supporting environments "from one node to thousands of nodes" in a connected deployment. The [April 27, 2026 Microsoft blog](https://blogs.microsoft.com/blog/2026/04/27/microsoft-sovereign-private-cloud-scales-to-thousands-of-nodes-with-azure-local/) says Azure Local can grow from hundreds up to thousands of servers within one sovereign boundary. Treat those statements as fleet-scale statements. They describe many Azure Local instances governed together. They do not replace the single-instance limits of [16 nodes for hyperconverged deployments](https://learn.microsoft.com/azure/azure-local/overview/hyperconverged-overview?view=azloc-2609), [64 machines for disaggregated deployments](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/azure-local/connected-operations-overview), or [128 nodes for a multi-rack instance](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/azure-local/connected-operations-overview).
+Microsoft Learn describes connected operations as supporting environments "from one node to thousands of nodes" in a connected deployment. The [April 27, 2026 Microsoft blog](https://blogs.microsoft.com/blog/2026/04/27/microsoft-sovereign-private-cloud-scales-to-thousands-of-nodes-with-azure-local/) says Azure Local can grow from hundreds up to thousands of servers within one sovereign boundary. Treat those statements as fleet-scale statements. They describe many Azure Local instances governed together. They do not replace the single-instance limits of [16 nodes for hyperconverged deployments](https://learn.microsoft.com/azure/azure-local/overview/hyperconverged-overview?view=azloc-2609), [64 machines for disaggregated deployments](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/azure-local/connected-operations-overview), or [hundreds of machines for a multi-rack instance](https://learn.microsoft.com/azure/azure-local/scalability-deployments#multi-rack-deployments).
 
 ## Scale boundary decisions
 
@@ -22,7 +22,7 @@ Use three boundaries when you size Azure Local.
 
 The first scaling decision is whether the next unit of capacity belongs inside the same instance. Keep one instance when the workload needs local failover inside the same failure domain, when the storage design supports the growth path, and when the maintenance window can absorb the larger update unit. Add another instance when you need a separate blast radius, a separate site, a separate hardware generation, a separate support team boundary, or a workload-specific maintenance cadence.
 
-For very large datacenter footprints, multi-rack deployments change the unit of design. A [multi-rack deployment](https://learn.microsoft.com/azure/azure-local/multi-rack/multi-rack-overview?view=azloc-2609) is delivered as preintegrated racks with one aggregation and SAN rack plus three or more compute racks. The minimum footprint is four racks, and the control plane is currently available in East US, Australia East, and South Central US. Multi-rack instances require Azure Local 2511 or later and support up to 128 nodes per instance.
+For very large datacenter footprints, multi-rack deployments change the unit of design. A [multi-rack deployment](https://learn.microsoft.com/azure/azure-local/multi-rack/multi-rack-overview?view=azloc-2609) is delivered as preintegrated racks with one aggregation and SAN rack plus three or more compute racks. The minimum footprint is four racks, and the control plane is currently available in East US, Australia East, and South Central US. Multi-rack instances require Azure Local 2511 or later and support hundreds of machines per instance.
 
 ## Connected operations and the 30-day tolerance
 
@@ -60,12 +60,12 @@ Rack-aware clustering and multi-rack deployments solve different problems.
 | Pattern | Use it when | Main limits |
 | --- | --- | --- |
 | Rack-aware clustering | You need a single Azure Local instance across two racks in a campus or same-site design. | Azure Local 2510 or later, two racks, 2+2 expandable to 3+3 and 4+4, 1 ms or less round-trip latency, no external SAN. |
-| Multi-rack deployment | You need a large single instance with preintegrated racks, SAN storage, managed networking, and up to 128 nodes. | Azure Local 2511 or later, four-rack minimum, control-plane region availability currently limited to East US, Australia East, and South Central US. |
+| Multi-rack deployment | You need a large single instance with preintegrated racks, SAN storage, managed networking, and hundreds of machines. | Azure Local 2511 or later, four-rack minimum, control-plane region availability currently limited to East US, Australia East, and South Central US. |
 | Multiple instances | You need site, operational, tenant, hardware, or lifecycle separation. | Requires fleet governance and cross-instance workload recovery planning. |
 
 [Rack-aware clustering](https://learn.microsoft.com/azure/azure-local/concepts/rack-aware-cluster-overview?view=azloc-2609) is a same-site availability pattern. It supports a single storage pool and distributes data copies evenly between two racks. It is not a substitute for multi-site disaster recovery.
 
-[Multi-rack deployments](https://learn.microsoft.com/azure/azure-local/multi-rack/multi-rack-overview?view=azloc-2609) are a scale pattern. They include SAN storage, managed networking, and Arc-enabled services at a larger footprint. Use them when one large instance is the right operational boundary. Do not use them to avoid governance design. A 128-node instance still has one instance lifecycle, one large update unit, and one local control-plane dependency set.
+[Multi-rack deployments](https://learn.microsoft.com/azure/azure-local/multi-rack/multi-rack-overview?view=azloc-2609) are a scale pattern. They include SAN storage, managed networking, and Arc-enabled services at a larger footprint. Use them when one large instance is the right operational boundary. Do not use them to avoid governance design. A large multi-rack instance still has one instance lifecycle, one large update unit, and one local control-plane dependency set.
 
 ## When to add instances instead of growing one
 
@@ -80,7 +80,11 @@ Add another Azure Local instance when any of these conditions apply:
 
 Grow an existing instance when the workload benefits from local resource pooling, local failover, and one operational boundary, and when the deployment type still supports the node count. For example, adding nodes inside a rack-aware cluster may be right for a campus facility that needs rack-level tolerance. Adding another instance is a better fit for a second site, a separate disaster recovery boundary, or a regulated tenant that must have isolated operations.
 
+Current [Azure Local scalability guidance](https://learn.microsoft.com/azure/azure-local/scalability-deployments#multi-rack-deployments) describes hundreds of machines per multi-rack instance. Size the validated deployment rather than carrying forward the older 128-node planning figure.
+
 ## Sources
+
+- [Scalability deployments](https://learn.microsoft.com/azure/azure-local/scalability-deployments)
 
 - [Connected operations overview](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/azure-local/connected-operations-overview)
 - [Microsoft Sovereign Private Cloud scales to thousands of nodes with Azure Local](https://blogs.microsoft.com/blog/2026/04/27/microsoft-sovereign-private-cloud-scales-to-thousands-of-nodes-with-azure-local/)

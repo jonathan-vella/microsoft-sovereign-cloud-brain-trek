@@ -1,7 +1,7 @@
 ---
 title: "Level 100 visual specifications"
 description: "Internal reference for current Level 100 SVG and Mermaid diagrams, sources, update triggers, and retired image files."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   hidden: true
 ---
@@ -34,11 +34,11 @@ When you replace a diagram, create a new file name instead of overwriting the ol
 
 Update this diagram if the EU Data Boundary geography changes, Microsoft changes the service list, Microsoft changes the covered data categories, or product-specific scope rules change.
 
-### sovereign-cloud-models-2026.svg
+### sovereign-cloud-models-2026-12.svg
 
 | Item | Detail |
 |---|---|
-| File path | `/images/level-100/sovereign-cloud-models-2026.svg` |
+| File path | `/images/level-100/sovereign-cloud-models-2026-12.svg` |
 | Used by | [Sovereign cloud models](/level-100/module-02-cloud-models/sovereign-cloud-models/) |
 | What it shows | The three Microsoft Sovereign Cloud deployment models: Sovereign Public Cloud, Sovereign Private Cloud, and National Partner Clouds. It compares who operates each model, where it runs, and the building blocks shown at Level 100 depth. |
 
@@ -49,17 +49,17 @@ Update this diagram if the EU Data Boundary geography changes, Microsoft changes
 | Sovereign Public Cloud uses Microsoft-operated Azure public regions with sovereignty controls inside defined geopolitical boundaries. | [What is Sovereign Public Cloud?](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/overview-sovereign-public-cloud) |
 | Sovereign Public Cloud capabilities include Data Guardian, External Key Management, Azure confidential computing, and Sovereign Control Panel. | [Capabilities of Sovereign Public Cloud](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/sovereign-public-cloud-capabilities) |
 | Sovereign Private Cloud is delivered through Azure Local, Microsoft 365 Local, GitHub Enterprise Local, and Foundry Local on Azure Local. | [What is Sovereign Private Cloud?](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/overview/sovereign-private-cloud) |
-| GitHub Enterprise Local is in preview. The diagram uses a "Preview" tag next to that building block. | [GitHub Enterprise Local overview](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview) |
-| Foundry Local on Azure Local is in preview. The diagram uses a "Preview" tag next to that building block. | [What is Foundry Local on Azure Local?](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview) |
+| GitHub Enterprise Local is generally available. The diagram uses a "GA" tag next to that building block. | [GitHub Enterprise Local overview](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview) |
+| The current Foundry Local overview no longer labels the whole extension preview. The diagram omits a blanket status badge; check individual features. | [What is Foundry Local on Azure Local?](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview) |
 | Bleu is the National Partner Cloud in France, and Delos Cloud is the National Partner Cloud in Germany. Microsoft describes both as being built. | [National Partner Clouds](https://learn.microsoft.com/azure/azure-sovereign-clouds/partner/overview-national-partner-clouds) |
 
-Update this diagram if GitHub Enterprise Local or Foundry Local on Azure Local leave preview, Microsoft 365 Local status changes, Bleu or Delos Cloud launch, Microsoft names another National Partner Cloud, or Microsoft changes the portfolio name or the three-model structure.
+Update this diagram if GitHub Enterprise Local or Foundry Local capabilities change, Microsoft 365 Local status changes, Bleu or Delos Cloud launch, Microsoft names another National Partner Cloud, or Microsoft changes the portfolio name or the three-model structure.
 
-### azure-local-architecture-2026.svg
+### azure-local-architecture-2026-12.svg
 
 | Item | Detail |
 |---|---|
-| File path | `/images/level-100/azure-local-architecture-2026.svg` |
+| File path | `/images/level-100/azure-local-architecture-2026-12.svg` |
 | Used by | [Azure Local architecture](/level-100/module-03-azure-local/azure-local-architecture/) |
 | What it shows | Azure management services connect through Azure Arc to an on-premises Azure Local instance. The instance contains a workload layer, a platform layer, and validated hardware. |
 
@@ -70,7 +70,7 @@ Update this diagram if GitHub Enterprise Local or Foundry Local on Azure Local l
 | Azure Local is built on Hyper-V, Storage Spaces Direct, Failover Clustering, and Azure management services. | [What are hyperconverged deployments of Azure Local?](https://learn.microsoft.com/azure/azure-local/overview/hyperconverged-overview?view=azloc-2609#features-and-architecture) |
 | Hyperconverged Azure Local deployments support one to 16 physical machines in an instance. | [What are hyperconverged deployments of Azure Local?](https://learn.microsoft.com/azure/azure-local/overview/hyperconverged-overview?view=azloc-2609#features-and-architecture) |
 | Disaggregated deployments support one to 64 machines. | [Connected operations overview](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/azure-local/connected-operations-overview#deployment-options) |
-| Multi-rack deployments scale up to 128 nodes per instance. | [Connected operations overview](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/azure-local/connected-operations-overview#multi-rack-deployments) |
+| Multi-rack deployments scale to hundreds of machines per instance. | [Azure Local scalability](https://learn.microsoft.com/azure/azure-local/scalability-deployments#multi-rack-deployments) |
 
 Update this diagram if Azure Local deployment type limits change, Microsoft changes the platform component list, Azure Local workload names change, or the recommended Azure management services change.
 
@@ -109,8 +109,8 @@ Keep these old files so old URLs keep resolving. Do not use them in current Leve
 | Old file | Replaced by | Reason |
 |---|---|---|
 | `/images/level-100/eu-data-boundary.svg` | `/images/level-100/eu-data-boundary-2026.svg` | The old diagram says "customer data stays in EU," uses imprecise diagnostic and service-generated data labels, omits Professional Services Data at rest, and mixes EU Data Boundary scope with controls such as customer-managed keys and support access. |
-| `/images/level-100/sovereign-cloud-models-comparison.svg` and `/images/level-100/sovereign-cloud-models-comparison.png` | `/images/level-100/sovereign-cloud-models-2026.svg` | The old spider chart and scoring matrix use subjective ratings, split connected and disconnected Azure Local into separate models, and omit the current three-model Microsoft Sovereign Cloud portfolio, Bleu, Delos Cloud, current naming, and preview tags. |
-| `/images/level-100/azure-local-architecture.svg` and `/images/level-100/azure-local-architecture.png` | `/images/level-100/azure-local-architecture-2026.svg` | The old diagram centers Windows Admin Center and "AKS Hybrid." The current diagram emphasizes Azure Arc, Azure Resource Manager, Azure Policy, Azure Monitor, Microsoft Defender for Cloud, Azure Local VMs enabled by Azure Arc, AKS on Azure Local, and validated catalog hardware. |
+| `/images/level-100/sovereign-cloud-models-comparison.svg` and `/images/level-100/sovereign-cloud-models-comparison.png` | `/images/level-100/sovereign-cloud-models-2026-12.svg` | The old spider chart and scoring matrix use subjective ratings, split connected and disconnected Azure Local into separate models, and omit the current three-model Microsoft Sovereign Cloud portfolio, Bleu, Delos Cloud, current naming, and preview tags. |
+| `/images/level-100/azure-local-architecture.svg` and `/images/level-100/azure-local-architecture.png` | `/images/level-100/azure-local-architecture-2026-12.svg` | The old diagram centers Windows Admin Center and "AKS Hybrid." The current diagram emphasizes Azure Arc, Azure Resource Manager, Azure Policy, Azure Monitor, Microsoft Defender for Cloud, Azure Local VMs enabled by Azure Arc, AKS on Azure Local, and validated catalog hardware. |
 | `/images/level-100/vector-embedding-process.svg` and `/images/level-100/vector-embedding-process.png` | `/images/level-100/vector-embedding-process-2026.svg` | The old diagram includes product and vendor names, hard-coded model comparisons, unsourced scores, and decorative icons. It also misses the query path from embedded question to top chunks, prompt, language model, and cited answer. |
 | `/images/level-100/data-classification-pyramid.svg` | No current Level 100 replacement | The old pyramid is a generic classification diagram. It treats "sovereign cloud" as a top-secret-style control and uses labels such as classified, ITAR, and customer PII without the current Microsoft source framing. |
 
@@ -121,7 +121,11 @@ These files live under `site/public/images/level-100/` but are still referenced 
 - `/images/level-100/capex-opex-comparison.svg` is used by [Cloud computing primer](/level-50/module-01-cloud-computing/cloud-computing-primer/). That Level 50 page owns it.
 - `/images/level-100/nist-cloud-characteristics.svg` has no current page reference under `site/src/content/docs/`. It is listed in the resources visual asset index, not owned by Level 100.
 
+Current [Azure Local scalability guidance](https://learn.microsoft.com/azure/azure-local/scalability-deployments#multi-rack-deployments) describes hundreds of machines per multi-rack instance. Size the validated deployment rather than carrying forward the older 128-node planning figure.
+
 ## Sources
+
+- [Scalability deployments](https://learn.microsoft.com/azure/azure-local/scalability-deployments)
 
 - [What is the EU Data Boundary?](https://learn.microsoft.com/privacy/eudb/eu-data-boundary-learn)
 - [What is Microsoft Sovereign Cloud?](https://learn.microsoft.com/azure/azure-sovereign-clouds/microsoft-sovereign-cloud)

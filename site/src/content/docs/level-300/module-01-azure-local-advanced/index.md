@@ -1,7 +1,7 @@
 ---
 title: "Module 1: Azure Local advanced"
 description: "Design Azure Local at architect depth across connected, multi-site, network, certificate, and disconnected operation scenarios."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 module:
   duration: "60-90 minutes"
   objectives:
@@ -21,9 +21,13 @@ Use the single-instance limits as sizing guardrails, not as fleet limits. Micros
 | --- | --- |
 | Hyperconverged | [1 to 16 machines](https://learn.microsoft.com/azure/azure-local/overview/hyperconverged-overview?view=azloc-2609) |
 | Disaggregated | [1 to 64 machines](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/azure-local/connected-operations-overview) |
-| Multi-rack | [Up to 128 nodes per instance](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/azure-local/connected-operations-overview) |
+| Multi-rack | [Hundreds of machines per instance](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/azure-local/connected-operations-overview) |
+
+Current [Azure Local scalability guidance](https://learn.microsoft.com/azure/azure-local/scalability-deployments#multi-rack-deployments) describes hundreds of machines per multi-rack instance. Size the validated deployment rather than carrying forward the older 128-node planning figure.
 
 ## Sources
+
+- [Scalability deployments](https://learn.microsoft.com/azure/azure-local/scalability-deployments)
 
 - [Connected operations overview](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/azure-local/connected-operations-overview)
 - [What are hyperconverged deployments of Azure Local?](https://learn.microsoft.com/azure/azure-local/overview/hyperconverged-overview?view=azloc-2609)

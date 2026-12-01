@@ -1,7 +1,7 @@
 ---
 title: "Foundry Local in production knowledge check"
 description: "Scenario questions for production Foundry Local on Azure Local, Agentic Retrieval integration, model lifecycle, and performance choices."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 10
 ---
@@ -17,11 +17,11 @@ A team wants one platform to ingest documents, run vector search, orchestrate ag
 - A) Put ingestion, vector search, agents, and model serving inside Agentic Retrieval only.
 - B) Use Foundry Local on Azure Local for model serving and Agentic Retrieval for the agentic RAG platform.
 - C) Use Foundry Local on client devices for all on-premises workloads.
-- D) Treat Agentic Retrieval (formerly Edge RAG) as only a name change and keep all model serving inside that extension.
+- D) Treat Agentic Retrieval in Agents and Tools as only a name change and keep all model serving inside that extension.
 
 <KnowledgeCheck answer="B" reference="/level-300/module-04-foundry-local-production/production-architecture/">
 
-B is correct because [Foundry Local on Azure Local is the preview model-serving platform](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview), and [Agentic Retrieval in Foundry Local is the preview agentic RAG platform](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/overview). A is wrong because Agentic Retrieval now requires an external language model endpoint. C is wrong because client-device Foundry Local is a different option from Foundry Local on Azure Local. D is wrong because Agentic Retrieval (formerly Edge RAG) requires a language model endpoint and added an agentic layer in [June 2026](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/whats-new#june-2026).
+B is correct because [Foundry Local serves models](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview), while Agents and Tools provides retrieval and agents. [The platform is GA, but Agent Service remains in preview](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/whats-new#november-2026). A places model hosting in the wrong extension. C confuses client-device and Azure Local products. D ignores the separate model endpoint.
 
 </KnowledgeCheck>
 
@@ -57,7 +57,7 @@ B is correct because `spec.endpoint.exposure: external` creates or uses an exter
 
 ## Question 4: Size Agentic Retrieval with a local model endpoint
 
-You deploy Agentic Retrieval in combined mode and use GPT-OSS-20B through Foundry Local as the recommended language model endpoint. Which GPU plan matches Learn?
+You enable indexed sources with GPU processing and use GPT-OSS-20B through Foundry Local. Which GPU plan matches Learn?
 
 - A) Two GPUs total, both used by the language model endpoint.
 - B) Two GPUs for Agentic Retrieval embedding models, plus a separate GPU for the GPT-OSS-20B model endpoint.
@@ -66,13 +66,13 @@ You deploy Agentic Retrieval in combined mode and use GPT-OSS-20B through Foundr
 
 <KnowledgeCheck answer="B" reference="/level-300/module-04-foundry-local-production/production-architecture/">
 
-B is correct because [Agentic Retrieval uses two GPUs for BGE-M3 text embedding and CLIP ViT-L/14 image embedding](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/requirements#language-model-requirement), while the recommended GPT-OSS-20B endpoint through Foundry Local needs its own GPU. A is wrong because it ignores the embedding GPUs. C is wrong because Docling moved to CPU, but embedding still uses GPUs. D is wrong because the [June 2026 release reduced the Agentic Retrieval GPU requirement from four to two](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/whats-new#june-2026).
+B is correct for [GPU processing](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/requirements#language-model-requirement): two embedding GPUs plus separate model capacity. CPU processing needs no embedding GPUs. A ignores embedding capacity in the stated mode. C confuses CPU parsing with GPU embedding. D reverses the historical reduction.
 
 </KnowledgeCheck>
 
 ## Question 5: Use service account token authentication
 
-An in-cluster application in one namespace calls a model deployment in another namespace. The team wants identity without storing API keys. Which authentication method fits?
+An in-cluster application calls a model deployment in the operator namespace. The application can run in another namespace. The team wants identity without storing API keys. Which authentication method fits?
 
 - A) Kubernetes service account token authentication.
 - B) Anonymous access to `/v1/chat/completions`.
@@ -121,12 +121,12 @@ A model team wants text-matching metrics and judge-model quality scores without 
 
 - A) Use only cloud-hosted evaluators because local evaluation is not documented.
 - B) Upload a JSONL or CSV dataset with `query` and `ground_truth`, then run NLP evaluators and quality evaluators on the cluster.
-- C) Use Agentic Retrieval multistep evaluation as the only model endpoint test.
+- C) Test only complete agent conversations and skip model endpoint evaluation.
 - D) Use safety evaluators such as violence and self-harm because they are listed in the Foundry Local evaluator table.
 
 <KnowledgeCheck answer="B" reference="/level-300/module-04-foundry-local-production/model-lifecycle/">
 
-B is correct because [Foundry Local model evaluation runs entirely on the cluster](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/how-to-evaluate-model) and supports NLP evaluators plus quality evaluators with a judge model. A is wrong because local evaluation is documented. C is wrong because Agentic Retrieval multistep evaluation tests conversation quality, not the model endpoint alone. D is wrong because Learn says safety evaluators are not supported.
+B is correct because [Foundry Local model evaluation runs entirely on the cluster](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/how-to-evaluate-model) and supports NLP evaluators plus quality evaluators with a judge model. A is wrong because local evaluation is documented. C skips the endpoint-level test; conversation tests serve a different purpose. D is wrong because Learn says safety evaluators are not supported.
 
 </KnowledgeCheck>
 

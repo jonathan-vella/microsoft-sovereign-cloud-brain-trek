@@ -1,44 +1,44 @@
 ---
 title: "Agentic Retrieval deployment"
 description: "Plan Agentic Retrieval deployment modes, GPUs, model endpoints, NetworkPolicy, ingress, and disconnected support."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 3
 ---
 
-Agentic Retrieval is the Azure Arc-enabled Kubernetes extension at the center of Agents and Tools with Foundry Local. It provides local RAG, agents, MCP server access, ingestion, collections, and chat on Azure Local. Agentic Retrieval is in preview ([Learn](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/overview)).
+Agents and Tools with Foundry Local is an Azure Arc-enabled Kubernetes extension on Azure Local. Agentic Retrieval is its retrieval component. The platform became generally available in November 2026, while Agent Service, managed knowledge-base connections, SQL knowledge sources, and disconnected operations remain in preview ([release notes](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/whats-new#november-2026), [overview](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/overview)).
 
 ## What the extension installs
 
-The extension type remains `microsoft.arc.rag`, even after the June 2026 rename from Edge RAG to Agentic Retrieval ([Learn](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/release-notes#june-2026)). The extension can deploy the agentic layer, the knowledge layer, or both.
+The extension type remains `microsoft.arc.rag`. Core Agent Service workloads always deploy. Set `indexedSourcesEnabled` to choose whether to install local ingestion and retrieval workloads ([Learn](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/deploy-overview)).
 
-The agentic layer includes the Agents Runtime, Knowledge Base Manager, Knowledge Sources service, and built-in MCP server. The knowledge layer includes the Ingestion API, Inference API, Collections API, BGE-M3 text embedding, CLIP ViT-L/14 image embedding, Docling parser, Milvus, and PostgreSQL ([Learn](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/deploy-overview#agentic-retrieval-architecture-and-components)).
+The core includes agent management, execution, knowledge-base execution, knowledge sources, and the local chat UI. Optional indexed-source workloads include ingestion, collections, Indexed Sources MCP, embedding models, Docling, Milvus, and PostgreSQL ([Learn](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/deploy-overview)).
 
 | Component | Runs in | Purpose |
 | --- | --- | --- |
-| Agents Runtime | Agentic layer | Threads, messages, runs, and SSE streaming. |
-| Knowledge Base Manager | Agentic layer | Manages knowledge bases and links sources. |
-| MCP Server | Agentic layer | Exposes six built-in search tools over Model Context Protocol. |
+| Agent Service | Core | Versioned agents, Responses, Conversations, and SSE streaming. |
+| Knowledge Bases API | Core | Manages knowledge bases and links sources. |
+| Indexed Sources MCP | Indexed-source stack | Exposes six built-in search tools over Model Context Protocol. |
 | Ingestion API | Knowledge layer | Parses, chunks, embeds, and indexes source files. |
 | Collections API | Knowledge layer | Manages vector data collections and collection lifecycle. |
 | Milvus and PostgreSQL | Knowledge layer | Store vectors, metadata, and collection state. |
-| Local chat experience | Full platform | Provides the built-in browser chat app. |
+| Local chat experience | Core | Provides the authenticated browser chat app. |
 
 ## Deployment modes
 
-The `layerSelection` parameter controls what the extension deploys. Use it to avoid paying for components you do not need.
+Current releases replace `layerSelection` with `indexedSourcesEnabled`. The CLI defaults it to `true`; the portal template defaults it to `false` ([Learn](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/deploy-overview#key-configuration-options)).
 
-| Mode | What it deploys | GPU need | Use when |
+| Setting | What it deploys | Embedding GPU need | Use when |
 | --- | --- | --- | --- |
-| `combined` | Agentic layer and knowledge layer | 2 embedding GPUs plus a separate model endpoint | You need ingestion, local collections, agents, MCP, and chat. |
-| `agentic` | Agents, knowledge bases, knowledge sources, and MCP server | No GPUs for Agentic Retrieval | You already have tools or external MCP sources and do not need local ingestion. |
-| `knowledge` | Ingestion, inference, and collections | 2 embedding GPUs | You need local RAG without agent orchestration. |
+| `true`, CPU processing | Core and local indexed-source stack | 0 | You need local text ingestion and retrieval without embedding GPUs. |
+| `true`, GPU processing | Core and local indexed-source stack | 2 | You need GPU-accelerated text and image processing. |
+| `false` | Core Agent Service and chat | 0 | You use remote sources or tools without local indexing. |
 
-All modes require a language model endpoint that supports an OpenAI-compatible chat completions API. Agentic Retrieval no longer bundles Phi-3.5 or Mistral-7B models. The recommended local endpoint is GPT-OSS-20B served by Foundry Local on Azure Local ([Learn](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/requirements#language-model-requirement)).
+Agents use model connections at `/connections`, configured after deployment. Deployment-time `byom.*` settings are required only with indexed sources for deprecated developer-portal classic chat. Set `foundryClientId` whenever indexed sources or agents use Foundry Local managed identity on the cluster. Models aren't bundled; GPT-OSS-20B through Foundry Local is the recommended local endpoint ([Learn](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/requirements#language-model-requirement)).
 
 ## Language model endpoint
 
-Agentic Retrieval sends generation requests to a model endpoint outside its own deployment. In the preferred Azure Local design, Foundry Local runs on the same AKS Arc cluster and serves GPT-OSS-20B. Microsoft recommends this pairing for the best experience, with Foundry Local installed first and its endpoint URL supplied during Agentic Retrieval deployment ([Learn](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/requirements#language-model-requirement)).
+Agent Service sends generation requests to a separately hosted model. Microsoft recommends GPT-OSS-20B through Foundry Local on the same AKS Arc cluster. Install and validate that model first, then configure the agent's model connection after extension deployment. Deployment-time model settings apply to classic chat with indexed sources, not every agent deployment ([Learn](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/requirements#language-model-requirement)).
 
 For GPT-OSS-20B via Foundry Local, the model host needs its own GPU separate from the Agentic Retrieval embedding GPUs. The documented minimum is one NVIDIA GPU with at least 24 GB VRAM, 8 or more vCPUs, 32 GB RAM, and at least 50 GB storage. The recommended production baseline is one NVIDIA GPU with at least 48 GB VRAM, 16 or more vCPUs, 64 GB RAM, and 50 to 100 GB storage per replica ([Learn](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/requirements#hardware-requirements-gpt-oss-20b-via-foundry-local)).
 
@@ -48,38 +48,38 @@ Microsoft's July 2026 release notes recommend a 32K token context window for the
 
 Agentic Retrieval is validated on Azure Local. The requirements page lists Azure Local 2504 as the minimum Azure Local version for connected deployments ([Learn](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/requirements#minimum-software-requirements)).
 
-Combined mode deploys more than 60 pods. The documented minimum cluster capacity for combined mode is three CPU workers at `Standard_D8s_v3` plus one GPU worker, with 24 or more vCPU and 96 or more GB RAM. Knowledge-only mode requires two `Standard_D8s_v3` CPU workers and 16 vCPU with 64 GB RAM, plus GPU capacity when you use embedding GPUs ([Learn](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/requirements#minimum-cluster-node-capacity)).
+The minimum worker guidance is three `Standard_D8s_v3` CPU workers, totaling at least 24 vCPU and 96 GB RAM, whether indexing is enabled or not. GPU indexing adds two GPU workers; CPU indexing adds no embedding GPUs. Budget model-serving capacity separately ([Learn](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/requirements#minimum-cluster-node-capacity)).
 
-| Capacity item | Combined mode | Knowledge mode | Agentic mode |
-| --- | --- | --- | --- |
-| CPU workers | 3 or more | 2 or more | 3 or more |
-| Embedding GPUs | 2 | 2 | 0 |
-| Language model endpoint | Required | Required | Required |
-| NFS data source | Required | Required | Not required |
-| Entra app registration | Required | Required | Required |
+| Capacity item | Indexing enabled | Indexing disabled |
+| --- | --- | --- |
+| CPU workers | 3 or more | 3 or more |
+| Embedding GPU workers | 2 in GPU mode; 0 in CPU mode | 0 |
+| Agent model connection | Required for agent execution | Required for agent execution |
+| NFS data source | Optional; only needed for NFS ingestion | Not required |
+| Entra app registration | Required | Required |
 
-The two Agentic Retrieval GPUs are for embedding models. GPU 1 runs BGE-M3 for text embedding. GPU 2 runs CLIP ViT-L/14 for image embedding. Docling runs on CPU, and the language model runs through the external endpoint ([Learn](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/requirements#language-model-requirement)).
+In GPU processing mode, GPU 1 runs BGE-M3 text embeddings and GPU 2 runs CLIP ViT-L/14 image embeddings. Docling runs on CPU. CPU processing mode doesn't require embedding GPUs ([Learn](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/requirements#language-model-requirement)).
 
 ## NetworkPolicy and ingress
 
 July 2026 release notes require a CNI that enforces Kubernetes NetworkPolicy. Microsoft recommends Calico, and the installer checks for this prerequisite ([Learn](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/release-notes#july-2026)). Do not treat NetworkPolicy as optional hardening. It is part of the platform requirement.
 
-Agentic Retrieval ships and manages its own ingress controller. Bring-your-own ingress is not supported for the extension ([Learn](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/release-notes#july-2026)). Plan one routable static IP for MetalLB, DNS for the chat and API endpoints, and a production TLS certificate signed by a trusted CA. The requirements page allows a self-signed certificate if you do not provide one, but it says not to use self-signed certificates in production ([Learn](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/requirements#azure-resources)).
+The extension uses Envoy Gateway by default. Customer-managed ingress is supported with `networking.mode=none` and `networking.envoy.enabled=false` ([Learn](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/deploy-overview#key-configuration-options)). Plan a routable static IP for MetalLB, DNS, and a trusted production TLS certificate. Don't use the generated self-signed certificate in production ([Learn](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/requirements#azure-resources)).
 
 ## Deployment workflow
 
 A reliable rollout starts with the model endpoint and storage, not the chat UI.
 
-1. Prepare Azure Local, AKS Arc, GPU node pools, MetalLB, DNS, certificates, and CNI.
+1. Prepare Azure Local, AKS Arc, networking, DNS, certificates, and CNI. Add GPU workers when the chosen indexing or model-serving configuration needs them.
 2. Deploy Foundry Local and validate the model endpoint if you use the recommended local model path.
 3. Create the Entra app registration and assign users and groups.
-4. Deploy Agentic Retrieval with the selected `layerSelection` mode and model endpoint settings.
-5. Validate extension health and chat endpoint reachability.
-6. Configure collections, data sources, chunking, and query settings.
-7. Connect agents to knowledge sources if you use the agentic layer.
+4. Deploy the extension with `indexedSourcesEnabled` and the required endpoint settings.
+5. Assign Reader to the extension identity at extension scope, assign caller roles, and validate health and endpoint reachability.
+6. Configure collections and data sources if indexing is enabled, then test ingestion and retrieval.
+7. Create model connections and versioned agents, then add knowledge bases or MCP tools.
 8. Monitor and evaluate the deployment.
 
-If Agentic Retrieval calls Foundry Local with managed identity, assign the Foundry app role, ARM Reader, and Azure RBAC roles described in the deployment overview. Missing one layer can cause 401 or 403 responses ([Learn](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/deploy-overview#required-roles-for-foundry-local-inference)).
+API access and model access need separate grants. In connected deployments, callers need Cognitive Services Contributor for changes, or Cognitive Services OpenAI User plus Reader to run and list agents. Responses and Conversations have no app-role fallback. The extension identity needs Reader at its own extension scope; without it those APIs return `503`. Configure the separate Foundry Local inference grants when using managed identity ([Learn](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/deploy-overview#required-roles-for-api-access)).
 
 ## Disconnected support
 
@@ -93,6 +93,7 @@ End-user sign-in in disconnected deployments does not use public Entra ID endpoi
 
 ## Sources
 
+- [What's new in Agents and Tools with Foundry Local](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/whats-new)
 - [What is Agentic Retrieval in Agents and Tools with Foundry Local?](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/overview)
 - [What you need for Agentic Retrieval in Foundry Local](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/requirements)
 - [Deployment overview for Agentic Retrieval in Foundry Local](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/deploy-overview)

@@ -1,7 +1,7 @@
 ---
 title: Azure Arc introduction
 description: "Understand Azure Arc as a hybrid control plane for servers, Kubernetes, SQL, data services, Azure Local, VMware vSphere, and SCVMM resources."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 1
 ---
@@ -79,7 +79,13 @@ Arc also underpins Azure Local management. Azure Local uses Azure and Arc for co
 
 For AI at the edge, see [Module 5: Foundry Local](/level-100/module-05-foundry-local/).
 
+:::caution[Arc-enabled SCVMM retirement]
+New-customer onboarding stopped in October 2026. Existing Arc-enabled SCVMM deployments remain supported until September 2029, with no new capabilities. This doesn't retire on-premises SCVMM or Azure Arc-enabled servers. For guest management, assess Arc-enabled servers; for Azure VM lifecycle operations, follow Microsoft's transition guidance ([Learn](https://learn.microsoft.com/azure/azure-arc/system-center-virtual-machine-manager/transition-guidance)).
+:::
+
 ## Sources
+
+- [Transition guidance](https://learn.microsoft.com/azure/azure-arc/system-center-virtual-machine-manager/transition-guidance)
 
 - [Azure Arc overview](https://learn.microsoft.com/azure/azure-arc/overview)
 - [What is Azure Arc-enabled Kubernetes?](https://learn.microsoft.com/azure/azure-arc/kubernetes/overview)

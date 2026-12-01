@@ -1,14 +1,14 @@
 ---
 title: Sovereign cloud models
 description: "Define and compare the three Microsoft Sovereign Cloud deployment models: Sovereign Public Cloud, Sovereign Private Cloud, and National Partner Clouds."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 1
 ---
 
 Microsoft Sovereign Cloud is the current name for the portfolio formerly called Microsoft Cloud for Sovereignty. The portfolio has three deployment models: Sovereign Public Cloud, Sovereign Private Cloud, and National Partner Clouds.
 
-![Three-column diagram of Microsoft Sovereign Cloud models, showing the operator, location, and building blocks for Sovereign Public Cloud, Sovereign Private Cloud, and National Partner Clouds.](/images/level-100/sovereign-cloud-models-2026.svg)
+![Three-column diagram of Microsoft Sovereign Cloud models, showing the operator, location, and building blocks for Sovereign Public Cloud, Sovereign Private Cloud, and National Partner Clouds.](/images/level-100/sovereign-cloud-models-2026-12.svg)
 
 ## The terminology trap
 
@@ -20,7 +20,7 @@ This module uses the current portfolio meaning. When you read older guidance, ch
 
 **Sovereign Public Cloud** is Azure public cloud with sovereignty controls inside defined geopolitical boundaries. Microsoft operates the datacenters, and customers use controls such as Data Guardian, External Key Management, confidential computing, Azure Policy, Sovereign Landing Zone, Customer Lockbox, and Sovereign Control Panel. The EU Data Boundary is one example of a geopolitical boundary used by the public-cloud model.
 
-**Sovereign Private Cloud** runs on infrastructure the customer owns and manages. It uses Azure Local as the platform for customer-operated workloads and includes Microsoft 365 Local, GitHub Enterprise Local ([preview](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview)), and Foundry Local on Azure Local ([preview](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview)). This model is used when the requirement is local operation, dedicated infrastructure, intermittent connectivity, or fully disconnected operation.
+**Sovereign Private Cloud** runs on infrastructure the customer owns and manages. It uses Azure Local as the platform for customer-operated workloads and includes Microsoft 365 Local, GitHub Enterprise Local ([generally available](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview)), and Foundry Local on Azure Local ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview)). This model is used when the requirement is local operation, dedicated infrastructure, intermittent connectivity, or fully disconnected operation.
 
 **National Partner Clouds** combine Microsoft technology with partner-operated and jointly governed operations. The model is for countries or regions where a national partner must operate the cloud or participate in governance. Current Microsoft Learn pages name Bleu in France and Delos Cloud in Germany.
 
@@ -32,7 +32,7 @@ This module uses the current portfolio meaning. When you read older guidance, ch
 | Where does it run? | Microsoft datacenters inside defined geopolitical boundaries, such as the EU Data Boundary. | Customer-owned infrastructure in the customer's datacenters and sites. | Partner datacenters inside the target country or region. |
 | What connectivity does it assume? | Connected cloud service. | Connected, intermittently connected, or disconnected operation. | Connected service, with service availability and latency set by the partner cloud. |
 | Main building blocks | Azure regions, Sovereign Landing Zone, Azure Policy, Data Guardian, External Key Management, confidential computing, Customer Lockbox, and Sovereign Control Panel. | Azure Local, Microsoft 365 Local, GitHub Enterprise Local, Foundry Local on Azure Local, and local operations tooling. | Microsoft cloud technology, partner operations, local governance, and national compliance targets. |
-| Current status | Current model for regulated workloads in Azure public cloud. | Current model. Component status varies. For example, [Microsoft 365 Local is generally available](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/m365-local/microsoft-365-local-overview), while [GitHub Enterprise Local](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview) and [Foundry Local on Azure Local](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview) are preview. | [Bleu and Delos Cloud are still being built](https://learn.microsoft.com/azure/azure-sovereign-clouds/partner/overview-national-partner-clouds) and are not global Azure regions. |
+| Current status | Current model for regulated workloads in Azure public cloud. | Current model. Component status varies. For example, [Microsoft 365 Local is generally available](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/m365-local/microsoft-365-local-overview), [GitHub Enterprise Local is also GA](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview); check feature-specific status for [Foundry Local](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/whats-new). | [Bleu and Delos Cloud are still being built](https://learn.microsoft.com/azure/azure-sovereign-clouds/partner/overview-national-partner-clouds) and are not global Azure regions. |
 
 ## How to choose at a high level
 
@@ -45,6 +45,8 @@ If a law, policy, or procurement rule requires a national operator or a jointly 
 Many organizations use more than one model. For example, a customer may keep collaboration and DevOps on Sovereign Private Cloud while placing analytics workloads in Sovereign Public Cloud. The model decision should follow data classification, legal constraints, connectivity, operations, and service availability.
 
 ## Sources
+
+- [What's new](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/whats-new)
 
 - [What is Microsoft Sovereign Cloud?](https://learn.microsoft.com/azure/azure-sovereign-clouds/microsoft-sovereign-cloud)
 - [What is Sovereign Public Cloud?](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/overview-sovereign-public-cloud)

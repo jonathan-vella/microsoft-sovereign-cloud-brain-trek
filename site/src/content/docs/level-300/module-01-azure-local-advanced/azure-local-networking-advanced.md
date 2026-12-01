@@ -1,7 +1,7 @@
 ---
 title: "Azure Local advanced networking"
 description: "Plan Azure Local host networking, Network ATC intents, RDMA, SDN, logical networks, Arc gateway, and multi-rack network boundaries."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 3
 ---
@@ -66,7 +66,7 @@ Do not mix SDN management methods. If SDN is enabled by Arc, manage it only with
 
 Connected Azure Local deployments need outbound access to Azure endpoints. [Arc gateway for Azure Local](https://learn.microsoft.com/azure/azure-local/deploy/deployment-azure-arc-gateway-overview?view=azloc-2609) can reduce the number of required endpoints. It introduces an Arc gateway resource in Azure and an Arc proxy service on Arc-enabled resources.
 
-Arc gateway for Azure Local infrastructure and Azure Local VMs is generally available. Arc gateway for AKS on Azure Local is still preview. You can enable it on new Azure Local deployments running software version 2506 or later, but Microsoft states that you cannot enable Arc gateway after deployment.
+Arc gateway for Azure Local infrastructure and Azure Local VMs is generally available. Arc gateway for AKS on Azure Local is still preview. You can enable it on new Azure Local deployments running software version 2506 or later, and post-deployment enablement is now available in preview.
 
 Plan the exception list carefully. Arc gateway does not support HTTP traffic, so HTTP endpoints such as certificate revocation endpoints still need proxy or firewall access. It also does not support TLS terminating proxies. For Azure Local VMs, Arc HTTPS traffic can be sent to Arc gateway, but traffic for endpoints not managed by Arc gateway still routes through the enterprise proxy or firewall.
 

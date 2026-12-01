@@ -1,7 +1,7 @@
 ---
 title: "Cost estimation"
 description: "Structure sovereign solution cost models with Azure Local billing, OEM licensing, Azure Hybrid Benefit, Arc charges, and partner costs."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 4
 ---
@@ -20,7 +20,7 @@ Use the same cost categories across proposals so reviewers can compare options.
 | Azure services | Azure Monitor, Defender for Cloud, Azure Backup, Azure Site Recovery, Log Analytics, key services, and other metered services | Azure pricing calculator |
 | AKS and Kubernetes operations | AKS on Azure Local design work, Arc-enabled Kubernetes extensions, GPU node pools, observability, and support | Microsoft, partner, and Azure pricing calculator |
 | Microsoft 365 Local | Microsoft 365 Local partner engagement, hardware architecture, Exchange Server, SharePoint Server, Skype for Business Server, and support model | Microsoft 365 Local certified partner |
-| AI services | Foundry Local preview deployment, GPU hardware, model cache storage, Agentic Retrieval preview deployment, and model endpoint capacity | Microsoft account team and OEM partner |
+| AI services | Foundry Local deployment, GPU hardware, model cache storage, Agentic Retrieval deployment, and model endpoint capacity | Microsoft account team and OEM partner |
 | Support | Microsoft support plan, OEM support, managed services, and Standard or higher support for disconnected operations | Microsoft account team and partner |
 | Implementation | Assessment, design, migration, test, security validation, documentation, and training | Services partner |
 
@@ -96,7 +96,7 @@ Do not quote Microsoft 365 Local licensing from memory. Route licensing through 
 
 ## AI cost considerations
 
-Foundry Local on Azure Local and Agentic Retrieval in Foundry Local are preview. Cost models for preview services should be scoped as proof-of-concept or controlled deployment estimates until the account team confirms availability and commercial terms.
+Price the selected features rather than treating both extensions as blanket previews. The Agents and Tools platform is GA, but Agent Service and disconnected operations remain in preview ([Learn](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/whats-new#november-2026)). Confirm commercial terms, GPU capacity, storage, and operating costs for the actual deployment.
 
 Include:
 
@@ -120,7 +120,7 @@ Use a table like this in customer proposals:
 | Azure services | Consumption | Azure pricing calculator | Estimate |
 | Windows Server guests | OEM coverage, Azure Hybrid Benefit, existing licenses, or PAYG via Arc | Licensing review | Pending decision |
 | Microsoft 365 Local | Partner-led architecture and licensing | Certified partner | Pending partner scope |
-| Foundry Local and Agentic Retrieval | Preview deployment, GPU, storage, and implementation | Account team and partner | Preview risk |
+| Foundry Local and Agents and Tools | Deployment, GPU, storage, and implementation | Account team and partner | Feature-specific preview and support terms |
 | Support | Microsoft, OEM, and managed services | Contract or support plan | Pending |
 
 ## Cost review checks
@@ -136,6 +136,8 @@ Before presenting the estimate, verify:
 - Preview services are marked as preview with commercial assumptions still pending.
 
 ## Sources
+
+- [What's new](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/whats-new)
 
 - [What are hyperconverged deployments of Azure Local?](https://learn.microsoft.com/azure/azure-local/overview/hyperconverged-overview)
 - [Azure Hybrid Benefit for Azure Local](https://learn.microsoft.com/azure/azure-local/concepts/azure-hybrid-benefit)

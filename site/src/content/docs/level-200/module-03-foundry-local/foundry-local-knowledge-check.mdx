@@ -1,7 +1,7 @@
 ---
 title: "Knowledge check: Foundry Local on Azure Local"
 description: "Check your understanding of Foundry Local, Agentic Retrieval, GPU sizing, collections, authentication, and operations."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 99
 ---
@@ -42,22 +42,22 @@ B is correct because ONNX Runtime supports CPU and GPU execution. A is wrong bec
 
 ## Question 3: Agentic Retrieval deployment modes
 
-A customer has external MCP servers and does not need local document ingestion or local collections. They still want agents, knowledge bases, and the built-in MCP server. Which `layerSelection` mode fits best?
+A customer uses external MCP servers and doesn't need local ingestion, collections, or Indexed Sources MCP. They still want Agent Service and knowledge bases. Which setting fits?
 
-- A) `combined`
-- B) `knowledge`
-- C) `agentic`
+- A) `indexedSourcesEnabled=true`
+- B) `layerSelection=knowledge`
+- C) `indexedSourcesEnabled=false`
 - D) `edgeragapp`
 
 <KnowledgeCheck answer="C" reference="/level-200/module-03-foundry-local/agentic-retrieval-deployment/">
 
-C is correct because `agentic` mode deploys the agentic layer without local data ingestion and does not need Agentic Retrieval GPUs. A is wrong because `combined` deploys both layers. B is wrong because `knowledge` deploys ingestion and RAG without agents. D is wrong because `edgeragapp` is the default collection name, not a deployment mode.
+C is correct because [`indexedSourcesEnabled=false`](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/deploy-overview) omits local indexing and embedding workers but retains core Agent Service workloads. A enables indexing. B uses a replaced setting. D is a collection name, not a deployment setting.
 
 </KnowledgeCheck>
 
 ## Question 4: Collection isolation
 
-A bank wants separate access for commercial lending, retail banking, and legal data. Users in one group must not query another group's content. What collection design should they use?
+A bank uses an indexed-source API that supports collection app-role fallback. Its end users have neither extension-wide Azure roles nor `EdgeRAGDeveloper`. What collection design restricts their department access?
 
 - A) One collection with metadata filters for department.
 - B) One collection per department with matching app roles.
@@ -66,13 +66,13 @@ A bank wants separate access for commercial lending, retail banking, and legal d
 
 <KnowledgeCheck answer="B" reference="/level-200/module-03-foundry-local/knowledge-sources-and-collections/">
 
-B is correct because Agentic Retrieval supports multiple collections with collection-specific app roles. A is weaker because access should not depend only on query filters. C is wrong because system prompts do not enforce collection access. D is wrong because Agentic Retrieval manages collections through its own Milvus and Postgres storage.
+B is correct for this app-role fallback scenario. [Azure-role callers and `EdgeRAGDeveloper` can access all collections](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/knowledge-layer-overview), so collection roles alone don't isolate those callers. Responses, Conversations, and chat require Azure roles. A and C aren't access controls. D bypasses the managed collection model.
 
 </KnowledgeCheck>
 
 ## Question 5: GPT-OSS-20B sizing
 
-A combined Agentic Retrieval deployment will use GPT-OSS-20B served by Foundry Local on the same Azure Local cluster. Which GPU plan matches Microsoft guidance?
+An indexed-source deployment uses GPU processing and GPT-OSS-20B served by Foundry Local on the same cluster. Which GPU plan matches Microsoft guidance?
 
 - A) Use the two Agentic Retrieval embedding GPUs for GPT-OSS-20B too.
 - B) Add a separate NVIDIA GPU with at least 24 GB VRAM for the Foundry Local model host, with 48 GB VRAM recommended for production.
@@ -81,7 +81,7 @@ A combined Agentic Retrieval deployment will use GPT-OSS-20B served by Foundry L
 
 <KnowledgeCheck answer="B" reference="/level-200/module-03-foundry-local/agentic-retrieval-deployment/">
 
-B is correct because GPT-OSS-20B via Foundry Local needs its own GPU, with at least 24 GB VRAM and 48 GB recommended for production. A is wrong because Agentic Retrieval uses its two GPUs for embedding models. C is wrong because Foundry Local does not support AMD GPUs. D is wrong because the recommended GPT-OSS-20B endpoint is GPU-backed.
+B is correct because GPT-OSS-20B needs its own GPU, with at least 24 GB VRAM and 48 GB recommended. The two embedding GPUs apply to GPU processing; CPU processing needs none ([requirements](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/requirements)). A shares capacity incorrectly. C uses unsupported AMD hardware. D doesn't match the recommended GPU-backed endpoint.
 
 </KnowledgeCheck>
 
@@ -111,7 +111,7 @@ An in-cluster workload needs to call a Foundry Local `ModelDeployment` without m
 
 <KnowledgeCheck answer="C" reference="/level-200/module-03-foundry-local/foundry-local-operations/">
 
-C is correct because service account token authentication uses the workload's Kubernetes service account identity and Kubernetes RBAC for data-plane inference. A can work but requires shared key handling. B is useful for identity-based access, but it is not the simplest in-cluster path. D is wrong because inference endpoints require authentication except public health and model-list paths.
+C is correct because service account token authentication uses Kubernetes identity and RBAC. Enable it on the extension and opt each deployment in through `spec.authenticationMethods` ([authentication guidance](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/concept-authentication-authorization)). A needs shared keys. B is another identity option. D is wrong: only health paths are public, not model discovery.
 
 </KnowledgeCheck>
 
@@ -132,22 +132,22 @@ B is correct because disconnected deployment imports an expansion pack that regi
 
 ## Question 9: Chunking configuration
 
-A team ingests dense policy documents in the knowledge layer. They start with GPU mode and want a source-backed baseline before tuning. Which chunking baseline matches Microsoft guidance?
+A team changes `chunkSize` and `chunkOverlap` for dense policy documents. What should they expect in the current release?
 
-- A) Chunk size 2000 and chunk overlap 200.
-- B) Chunk size 100 and chunk overlap 0.
-- C) Chunk size 8000 and chunk overlap 2000.
-- D) No chunking because vector search can index full documents.
+- A) The fields are accepted but ignored; Docling HybridChunker uses about 512 tokens.
+- B) Every document becomes exactly 100 characters.
+- C) The settings force 8000-token chunks.
+- D) Setting overlap to zero disables chunking.
 
 <KnowledgeCheck answer="A" reference="/level-200/module-03-foundry-local/knowledge-sources-and-collections/">
 
-A is correct because Microsoft recommends chunk size 2000 and chunk overlap 200 as a high-level baseline. B may lose context. C exceeds the documented GPU maximum chunk size and overlap. D is wrong because ingestion uses chunking before embedding and retrieval.
+A is correct according to the [current chunking guidance](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/knowledge-layer-overview#chunk-settings). B, C, and D invent behavior for settings that don't affect this release's chunking.
 
 </KnowledgeCheck>
 
 ## Question 10: Operations and updates
 
-A site plans to update Agentic Retrieval after reading that a new preview release includes security hardening and ingestion changes. What is the best release process?
+A site plans to update Agents and Tools after reading that a release changes security and ingestion. What is the best release process?
 
 - A) Apply the extension update directly in production because Azure Arc extensions are always backward compatible.
 - B) Test the update in a non-production cluster, run model and chat evaluations, then promote it with rollback information.
@@ -156,11 +156,13 @@ A site plans to update Agentic Retrieval after reading that a new preview releas
 
 <KnowledgeCheck answer="B" reference="/level-200/module-03-foundry-local/foundry-local-operations/">
 
-B is correct because preview releases can change behavior and should be tested with representative models, collections, and chat flows before production. A is wrong because preview updates can add prerequisites or behavior changes. C is wrong because Agentic Retrieval release notes include security fixes. D is wrong because collection recreation is not a default update requirement.
+B is correct because releases can change behavior and prerequisites. Test representative models, collections, permissions, and chat flows. A assumes backward compatibility. C ignores documented security fixes. D invents a mandatory recreation step.
 
 </KnowledgeCheck>
 
 ## Sources
+
+- [Deploy overview](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/deploy-overview)
 
 - [What is Foundry Local on Azure Local?](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview)
 - [Requirements for Foundry Local on Azure Local](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/concept-requirements)
