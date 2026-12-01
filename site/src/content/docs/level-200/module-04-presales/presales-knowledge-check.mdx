@@ -1,7 +1,7 @@
 ---
 title: "Knowledge check: Pre-sales for sovereign solutions"
 description: "Check your ability to map discovery answers, design choices, sizing facts, and cost rules for sovereign pre-sales work."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 99
 ---
@@ -87,7 +87,7 @@ C is correct because Foundry Local on Azure Local lists supported NVIDIA DDA-pas
 
 ## Question 6: Agentic Retrieval capacity
 
-A customer wants Agentic Retrieval in combined mode and also wants GPT-OSS-20B as the local language model endpoint. Which sizing statement is correct?
+A customer wants Agentic Retrieval with indexed sources and GPU processing and also wants GPT-OSS-20B as the local language model endpoint. Which sizing statement is correct?
 
 - A) Combined mode needs only CPU workers because the language model uses the GPUs.
 - B) Combined mode needs embedding capacity, and GPT-OSS-20B needs a separate GPU endpoint.
@@ -96,7 +96,7 @@ A customer wants Agentic Retrieval in combined mode and also wants GPT-OSS-20B a
 
 <KnowledgeCheck answer="B" reference="/level-200/module-04-presales/solution-sizing/">
 
-B is correct because combined mode has its own CPU and embedding GPU needs, while GPT-OSS-20B through Foundry Local needs a separate language model endpoint GPU. A is wrong because combined mode uses GPUs for embeddings. C is wrong because the language model endpoint runs separately. D is wrong because Agentic Retrieval does not bundle language models.
+B is correct because GPU indexing has its own CPU and embedding GPU needs, while GPT-OSS-20B through Foundry Local needs a separate language model endpoint GPU. A is wrong because the stated GPU processing mode uses GPUs for embeddings. C is wrong because the language model endpoint runs separately. D is wrong because Agentic Retrieval does not bundle language models.
 
 </KnowledgeCheck>
 

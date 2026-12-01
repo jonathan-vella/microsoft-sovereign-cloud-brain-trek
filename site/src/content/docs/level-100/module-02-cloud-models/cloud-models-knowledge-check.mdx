@@ -1,7 +1,7 @@
 ---
 title: Cloud models knowledge check
 description: "Check your understanding of Microsoft Sovereign Cloud models, public-cloud controls, private-cloud components, and partner clouds."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 5
 ---
@@ -85,18 +85,18 @@ A is correct. Microsoft Learn lists Data Guardian, External Key Management, conf
 
 </KnowledgeCheck>
 
-### Question 6: Sovereign Control Panel name
+### Question 6: Sovereign Control Panel assessment
 
-What was Sovereign Control Panel formerly called?
+What does selecting controls in the Sovereign Control Panel public preview do?
 
-- A) Customer Lockbox
-- B) Regulated Environment Management
-- C) Sovereign Landing Zone
-- D) Azure Policy Baseline
+- A) Denies every noncompliant deployment
+- B) Configures assessment through non-enforcing policy assignments
+- C) Deploys disaster recovery automatically
+- D) Moves all linked data copies
 
 <KnowledgeCheck answer="B" reference="/level-100/module-02-cloud-models/sovereign-public-cloud/">
 
-B is correct because Microsoft Learn states that Regulated Environment Management is now Sovereign Control Panel. A is a support-access approval workflow. C is a landing-zone pattern. D is not the former product name.
+B is correct according to the [public preview guidance](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/sovereign-control-panel). A confuses assessment with enforcement. C and D invent automatic recovery or data movement.
 
 </KnowledgeCheck>
 
@@ -134,14 +134,14 @@ A is correct because Microsoft Learn lists those components for Sovereign Privat
 
 Which status statement is correct for disconnected operations?
 
-- A) Azure Local disconnected operations are generally available with Azure Local 2602 or later, while AKS on Azure Local with disconnected operations is preview.
+- A) Azure Local disconnected operations are generally available with Azure Local 2602 or later, and disconnected AKS is GA from release 2609.
 - B) Azure Local disconnected operations and AKS on Azure Local disconnected operations are both retired.
 - C) AKS on Azure Local disconnected operations are generally available, but Azure Local disconnected operations are preview.
 - D) Disconnected operation is only available in National Partner Clouds.
 
 <KnowledgeCheck answer="A" reference="/level-100/module-02-cloud-models/sovereign-private-cloud/">
 
-A is correct. Azure Local disconnected operations are generally available with Azure Local 2602 or later, and AKS on Azure Local with disconnected operations remains preview. B and C reverse or invent the status. D is wrong because disconnected operation is a private-cloud pattern.
+A is correct. Azure Local disconnected operations are generally available with Azure Local 2602 or later, and disconnected AKS is GA from release 2609. B and C reverse or invent the status. D is wrong because disconnected operation is a private-cloud pattern. See the [2609 release notes](https://learn.microsoft.com/azure/azure-local/manage/disconnected-operations-whats-new#features-and-improvements-in-2609).
 
 </KnowledgeCheck>
 
@@ -150,13 +150,13 @@ A is correct. Azure Local disconnected operations are generally available with A
 What is the current status and purpose of GitHub Enterprise Local?
 
 - A) It is generally available and replaces GitHub.com for every Azure customer.
-- B) It is preview and runs GitHub Enterprise Server as a self-hosted DevOps platform on Azure Local.
+- B) It is generally available and runs GitHub Enterprise Server as a self-hosted DevOps platform on Azure Local.
 - C) It is retired and replaced by Azure DevOps Server.
 - D) It is a National Partner Cloud for software development.
 
 <KnowledgeCheck answer="B" reference="/level-100/module-02-cloud-models/sovereign-private-cloud/">
 
-B is correct. Microsoft Learn marks GitHub Enterprise Local as preview and describes it as GitHub Enterprise Server on Azure Local. A overstates status and scope. C is wrong because the Learn page is current. D is wrong because it is a private-cloud component, not a partner cloud.
+B is correct. Microsoft Learn marks GitHub Enterprise Local as generally available and describes it as GitHub Enterprise Server on Azure Local. A overstates scope; it doesn't replace GitHub.com for every customer. C is wrong because the Learn page is current. D is wrong because it is a private-cloud component, not a partner cloud.
 
 </KnowledgeCheck>
 
@@ -191,6 +191,8 @@ A is correct. Microsoft Learn describes current National Partner Cloud examples 
 </KnowledgeCheck>
 
 ## Sources
+
+- [Disconnected operations whats new](https://learn.microsoft.com/azure/azure-local/manage/disconnected-operations-whats-new)
 
 - [What is Microsoft Sovereign Cloud?](https://learn.microsoft.com/azure/azure-sovereign-clouds/microsoft-sovereign-cloud)
 - [What is Sovereign Public Cloud?](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/overview-sovereign-public-cloud)

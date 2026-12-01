@@ -1,7 +1,7 @@
 ---
 title: "Knowledge check: Azure Arc at scale"
 description: "Ten scenario questions on Azure Arc gateway, resource bridge, policy, Kubernetes governance, licensing, and cost planning."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 99
 ---
@@ -51,7 +51,7 @@ A platform team wants to use Arc gateway for a new Azure Local deployment and fo
 
 <KnowledgeCheck answer="B" reference="/level-200/module-02-arc/arc-advanced-management/">
 
-B is correct because Microsoft states that Arc gateway for Azure Local infrastructure and Azure Local VMs is generally available, while Arc gateway for AKS on Azure Local is still in preview. A and C reverse or invent the status. D is wrong because the Azure Local gateway article says it is enabled during new deployments for supported versions, not after deployment.
+B is correct because infrastructure and VM gateway support are GA while AKS gateway support remains in preview. A and C misstate status. D overstates support: [post-deployment gateway enablement is now preview](https://learn.microsoft.com/azure/azure-local/deploy/deployment-azure-arc-gateway-overview), with prerequisites, not support for any existing deployment.
 
 </KnowledgeCheck>
 

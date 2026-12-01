@@ -1,7 +1,7 @@
 ---
 title: "Government cloud"
 description: "Design government workloads for Azure Government, classified cloud tiers, sovereign public cloud, and partner cloud constraints."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 3
 ---
@@ -27,7 +27,7 @@ Microsoft Learn states that both Azure and Azure Government hold [FedRAMP High P
 | US classified workloads | Azure Government Secret or Azure Government Top Secret | Microsoft documents separate cloud environments for classified national-security workloads. | Do not map classified requirements to FedRAMP alone. |
 | Non-US government workloads with public-cloud fit | Sovereign Public Cloud | Data Guardian, Customer Lockbox, CMK, Managed HSM, confidential computing, and SLZ levels add sovereignty controls to Azure. | Use geopolitical data-boundary and support-access requirements to select controls. |
 | French or German sovereign requirements | National Partner Cloud when service scope is sufficient | Bleu France and Delos Cloud Germany combine Microsoft technology with partner-operated governance. | These are announced or building. Confirm service matrix, operations model, and latency. |
-| Local or disconnected government services | Azure Local and Microsoft 365 Local | Workloads and collaboration can run on customer-owned hardware. | Disconnected operations have eligibility requirements. AKS under disconnected operations remains preview. |
+| Local or disconnected government services | Azure Local and Microsoft 365 Local | Workloads and collaboration can run on customer-owned hardware. | Disconnected operations have eligibility requirements. AKS under disconnected operations is generally available ([Learn](https://learn.microsoft.com/azure/azure-local/manage/disconnected-operations-whats-new#features-and-improvements-in-2609)). |
 
 ## Reference architecture
 
@@ -59,7 +59,7 @@ The decision tree should be explicit in the architecture record. If the workload
 | AI assistant availability | Azure Copilot availability note | Exclude Azure Copilot from Azure Government designs because Microsoft says it is not available there. |
 | Data residency | SLZ Level 1 | Place data in approved regions or approved government cloud environments. |
 | Encryption at rest and in transit | SLZ Level 2, CMK, Managed HSM, private endpoints, TLS | Put Managed HSM in the security subscription or equivalent platform zone. |
-| External keys | Managed HSM EKM preview | The EKM preview excludes Azure Government and Azure China. Do not require it for Azure Government designs. |
+| External keys | Managed HSM EKM | EKM excludes Azure Government and Azure China. Do not require it for Azure Government designs. |
 | Encryption in use | SLZ Level 3 and confidential computing | Use confidential VMs, confidential AKS worker nodes, or confidential containers where available in the selected cloud. |
 | Support access | Customer Lockbox and Data Guardian | Use Customer Lockbox for supported Azure services. Use Data Guardian for EU and EFTA remote-access oversight in Sovereign Public Cloud. |
 
@@ -72,6 +72,8 @@ Azure Government service gaps matter. Build a service availability matrix before
 For non-US governments, Sovereign Public Cloud and National Partner Clouds solve different problems. Sovereign Public Cloud is Microsoft-operated Azure with sovereignty controls. National Partner Clouds combine Microsoft technology with partner-operated and jointly governed operations. Choose between them based on who may operate the service, where data must remain, what services exist, and what contract terms the customer requires.
 
 ## Sources
+
+- [What's new in disconnected operations](https://learn.microsoft.com/azure/azure-local/manage/disconnected-operations-whats-new)
 
 - [What is Azure Government?](https://learn.microsoft.com/azure/azure-government/documentation-government-welcome)
 - [Department of Defense in Azure Government](https://learn.microsoft.com/azure/azure-government/documentation-government-overview-dod)

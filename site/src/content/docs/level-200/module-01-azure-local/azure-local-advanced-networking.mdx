@@ -1,7 +1,7 @@
 ---
 title: "Azure Local advanced networking"
 description: "Plan Azure Local network intents, RDMA storage traffic, switched and switchless patterns, SDN enabled by Arc, and Arc gateway."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 4
 ---
@@ -70,7 +70,7 @@ The architecture adds two main components:
 - An Arc gateway resource in Azure that acts as a common entry point for Azure traffic.
 - Arc proxy on each Azure Local machine, running as the Azure Arc Proxy service and forwarding traffic for Arc agents and extensions.
 
-Plan the gateway before deployment. Microsoft documents that you cannot enable Arc gateway after deployment ([Learn](https://learn.microsoft.com/azure/azure-local/deploy/deployment-azure-arc-gateway-overview#supported-and-unsupported-scenarios)). Also confirm whether TLS-terminating proxies are in the path, because Arc gateway does not support them.
+Plan the gateway before deployment. Microsoft now supports post-deployment Arc gateway enablement in preview ([Learn](https://learn.microsoft.com/azure/azure-local/deploy/deployment-azure-arc-gateway-overview#supported-and-unsupported-scenarios)). Also confirm whether TLS-terminating proxies are in the path, because Arc gateway does not support them.
 
 ## Sources
 

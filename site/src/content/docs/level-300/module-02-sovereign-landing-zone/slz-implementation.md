@@ -1,7 +1,7 @@
 ---
 title: "SLZ implementation"
 description: "Compare Sovereign Landing Zone implementation paths, including Bicep, Terraform, Azure Landing Zones Library, and Microsoft.Sovereign resources."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 3
 ---
@@ -21,7 +21,7 @@ Microsoft Learn says there is no single mandated SLZ deployment path. You can ad
 | Azure Landing Zones Library | SLZ assets live under `platform/slz` and depend on `platform/alz`. | Teams building or extending accelerator content, policy assets, and library-driven platform definitions. |
 | `Microsoft.Sovereign` resource provider | `landingZoneAccounts` and `landingZoneAccounts/landingZoneConfigurations` use API version `2025-02-27-preview`. | Early evaluation of native ARM resource types. Treat as preview. |
 
-The Azure Landing Zones Library release page showed a `platform/slz/2026.08.1` tag during this update. Check the latest GitHub release before you pin a library version, because library assets and policy definitions change.
+As of 2026-12-01, the [Azure Landing Zones Library tags](https://github.com/Azure/Azure-Landing-Zones-Library/tags) include `platform/slz/2026.11.0`. Check the latest GitHub release before you pin a library version, because library assets and policy definitions change.
 
 ## Bicep accelerator path
 
@@ -75,6 +75,8 @@ For brownfield subscriptions, avoid moving every subscription at once. First, di
 Subscription movement also needs operational cleanup. The CAF FAQ explains that subscription reuse should remove resource groups, role assignments, custom RBAC definitions, policy definitions, assignments, exemptions, deployments, tags, locks, budgets, diagnostics settings, Lighthouse delegations, and hidden resources before reassignment. Apply the same discipline when a brownfield subscription moves into Confidential Corp or Confidential Online.
 
 ## Sources
+
+- [Tags](https://github.com/Azure/Azure-Landing-Zones-Library/tags)
 
 - [Sovereign Landing Zone implementation options](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/implementation-options)
 - [Sovereign Landing Zone](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/overview-sovereign-landing-zone)

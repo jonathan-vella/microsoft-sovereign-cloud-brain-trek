@@ -1,7 +1,7 @@
 ---
 title: "Module 7: Sovereign Private Cloud stack"
 description: "Plan the Sovereign Private Cloud stack across Azure Local, Microsoft 365 Local, GitHub Enterprise Local, Foundry Local, and disconnected operations."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 module:
   duration: "75-105 minutes"
   objectives:
@@ -18,7 +18,7 @@ sidebar:
 
 Sovereign Private Cloud runs Microsoft cloud services on infrastructure the customer owns and operates. Azure Local is the platform layer for compute, storage, networking, lifecycle management, virtual machines, and AKS Arc-enabled clusters. Microsoft documents the private-cloud portfolio as Azure Local, Microsoft 365 Local, GitHub Enterprise Local, and Foundry Local on Azure Local ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/overview/sovereign-private-cloud)).
 
-This module is for architects who need to place regulated productivity, developer, AI, and infrastructure workloads across connected and disconnected environments. You compare deployment types, plan the local control plane for disconnected operations, and size Microsoft 365 Local with a certified partner. Microsoft 365 Local is generally available ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/m365-local/microsoft-365-local-overview)); GitHub Enterprise Local, Foundry Local on Azure Local, and Agentic Retrieval in Foundry Local are preview capabilities ([GitHub Enterprise Local](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview), [Foundry Local](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview), [Agentic Retrieval](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/overview)).
+Compare deployment types, disconnected control planes, and partner-led productivity deployments. [Microsoft 365 Local](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/m365-local/microsoft-365-local-overview) and [GitHub Enterprise Local](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview) are GA. [Agents and Tools is GA](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/whats-new#november-2026), while Agent Service and disconnected operations remain in preview. Check [Foundry Local feature status](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/whats-new) separately.
 
 ## Key terms
 
@@ -28,9 +28,12 @@ This module is for architects who need to place regulated productivity, develope
 | Connected operations | Azure Local operates with periodic connectivity to Azure for control-plane activities and tolerates intermittent disconnections up to 30 days without affecting running workloads ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/azure-local/connected-operations-overview)). |
 | Disconnected operations | Azure Local runs without ongoing connectivity to Azure. A local control plane appliance provides a subset of Azure management capabilities on a dedicated management cluster ([Learn](https://learn.microsoft.com/azure/azure-local/manage/disconnected-operations-overview)). |
 | Microsoft 365 Local | Exchange Server, SharePoint Server, and Skype for Business Server Subscription Editions on Azure Local Premier Solutions hardware. |
-| Agentic Retrieval | The preview Azure Arc extension formerly called Edge RAG. It adds local ingestion, vector search, agents, and an MCP server for private data ([Learn](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/whats-new#june-2026)). |
+| Agentic Retrieval | The retrieval component of Agents and Tools with Foundry Local, formerly Edge RAG. It adds local ingestion, vector search, agents, and an MCP server for private data ([Learn](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/whats-new#june-2026)). |
 
 ## Sources
+
+- [What's new](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/whats-new)
+- [What's new](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/whats-new)
 
 - [What is Sovereign Private Cloud?](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/overview/sovereign-private-cloud)
 - [Connected operations overview](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/azure-local/connected-operations-overview)

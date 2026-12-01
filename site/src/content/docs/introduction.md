@@ -1,14 +1,14 @@
 ---
 title: Introduction
 description: "Start the Microsoft Sovereign Cloud Brain Trek learning path for architects and solutions professionals."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 2
 ---
 
 The Microsoft Sovereign Cloud Brain Trek is a technical training path for architects, solution engineers, presales teams, and account teams who work with government, regulated industry, and critical infrastructure customers.
 
-[Microsoft Sovereign Cloud](https://learn.microsoft.com/azure/azure-sovereign-clouds/microsoft-sovereign-cloud), formerly Microsoft Cloud for Sovereignty, is a set of deployment models and capabilities for data residency, compliance, operational oversight, and customer control. The training uses current Microsoft names. Use **Agentic Retrieval (formerly Edge RAG)** for the edge AI content.
+[Microsoft Sovereign Cloud](https://learn.microsoft.com/azure/azure-sovereign-clouds/microsoft-sovereign-cloud), formerly Microsoft Cloud for Sovereignty, is a set of deployment models and capabilities for data residency, compliance, operational oversight, and customer control. The training uses current Microsoft names. Use **Agentic Retrieval in Agents and Tools** for the edge AI content.
 
 ## Who this training is for
 
@@ -27,7 +27,7 @@ Microsoft describes three deployment models for sovereign requirements.
 | Model | What it is | Typical fit |
 |---|---|---|
 | [Sovereign Public Cloud](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/overview-sovereign-public-cloud) | Microsoft hyperscale cloud regions with additional sovereignty controls such as data residency, operational oversight, customer-managed encryption keys, Sovereign Control Panel, and Sovereign Landing Zone. | Organizations that can use public Azure and need stronger controls, evidence, and policy guardrails. |
-| [Sovereign Private Cloud](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/overview/sovereign-private-cloud) | Customer-owned or partner-operated infrastructure based on Azure Local, Microsoft 365 Local, GitHub Enterprise Local ([preview](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview)), and Foundry Local on Azure Local. | Workloads that need local control, disconnected operations, or private cloud operation on customer infrastructure. |
+| [Sovereign Private Cloud](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/overview/sovereign-private-cloud) | Customer-owned or partner-operated infrastructure based on Azure Local, Microsoft 365 Local, GitHub Enterprise Local ([generally available](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview)), and Foundry Local on Azure Local. | Workloads that need local control, disconnected operations, or private cloud operation on customer infrastructure. |
 | [National Partner Clouds](https://learn.microsoft.com/azure/azure-sovereign-clouds/partner/overview-national-partner-clouds) | Local partner-operated clouds that combine Microsoft technology with local ownership, local operation, and national governance requirements. | Country or region programs where local operational independence is part of the requirement. |
 
 ## Learning path

@@ -1,7 +1,7 @@
 ---
 title: "Sovereign Public Cloud controls"
 description: "Map Sovereign Public Cloud capabilities, the EU Data Boundary, and Level 1 to Level 3 controls to regulated workload requirements."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 1
 ---
@@ -15,7 +15,7 @@ Microsoft Learn names four Sovereign Public Cloud capabilities: Data Guardian, E
 | Requirement | Primary control | What it changes | Evidence to collect |
 |---|---|---|---|
 | Keep in-scope data in Europe | EU Data Boundary and regional deployment policy | Limits storage and processing for in-scope services to EU and EFTA countries, subject to documented exceptions | Tenant location, region choices, Azure Policy results, service data residency documentation |
-| Add local oversight of Microsoft remote access | Data Guardian | Authorized European-resident Microsoft staff monitor remote access by Microsoft personnel to in-scope systems and write sessions to a tamper-evident ledger | Data Guardian logs, support records, access session records |
+| Add local oversight of Microsoft remote access | Data Guardian | Authorized EU-resident trusted-partner personnel monitor qualifying access; Production Touch Ledger supplies tamper-evident records ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/data-guardian)) | Data Guardian logs, support records, access session records |
 | Require customer approval for Microsoft customer data access | Customer Lockbox | Customer approvers can approve or reject eligible Microsoft customer data access requests | Lockbox request logs, approval records, support ticket references |
 | Keep keys under customer control | Managed HSM key sovereignty or Managed HSM External Key Management | Customer controls HSM-backed keys. EKM can keep the key-encryption key outside Microsoft infrastructure | Key inventory, HSM security domain records, EKM proxy logs, Azure Monitor logs |
 | Protect data while it is processed | Azure Confidential Computing | Runs VMs or containers in trusted execution environments with attestation | Attestation tokens, SKU inventory, Secure Key Release policy, deployment evidence |
@@ -87,6 +87,8 @@ Sovereign controls carry operational cost. EKM gives the strongest physical key 
 Document the control decision in the workload design record. Include the requirement, selected control, service scope, evidence owner, and exception process. That record helps reviewers distinguish a deliberate risk acceptance from a missing control.
 
 ## Sources
+
+- [Data guardian](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/data-guardian)
 
 - [What is Sovereign Public Cloud?](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/overview-sovereign-public-cloud)
 - [Capabilities of Sovereign Public Cloud](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/sovereign-public-cloud-capabilities)

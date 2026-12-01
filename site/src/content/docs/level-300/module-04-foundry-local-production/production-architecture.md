@@ -1,21 +1,21 @@
 ---
 title: "Production architecture"
 description: "Plan a production Foundry Local on Azure Local architecture with multi-node AKS Arc, Gateway API routing, authentication, GPUs, and Agentic Retrieval."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 1
 ---
 
-[Foundry Local on Azure Local is in preview](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview). Treat every production design as a preview design with change control, non-production validation, rollback criteria, and documented assumptions. The platform runs as an Azure Arc extension on an Arc-enabled Kubernetes cluster on Azure Local. The inference operator manages `Model`, `ModelDeployment`, and internal `StoreModel` resources, then creates Kubernetes Deployments, Services, Secrets, certificates, and Gateway API resources.
+[Foundry Local on Azure Local](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview) runs as an Azure Arc extension on Arc-enabled Kubernetes. Use change control, non-production validation, and rollback criteria for production. The inference operator manages `Model`, `ModelDeployment`, and internal `StoreModel` resources, then creates Deployments, Services, Secrets, certificates, and Gateway API resources.
 
-Agentic Retrieval is a separate [preview](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/overview) Arc-enabled Kubernetes extension. Agentic Retrieval (formerly Edge RAG) received its current name in [June 2026](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/whats-new#june-2026). Use the current name in architecture documents. Agentic Retrieval provides the agentic RAG platform. Foundry Local provides the recommended local language model endpoint.
+Agents and Tools with Foundry Local is the separate `microsoft.arc.rag` extension formerly called Edge RAG. Its retrieval platform is GA, but Agent Service, managed knowledge-base connections, SQL sources, and disconnected operations remain in preview ([release notes](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/whats-new#november-2026)). Foundry Local provides the recommended local model endpoint.
 
 ## Production component layout
 
 ```mermaid
 graph TB
   Clients["Clients and apps"] --> Gateway["Gateway API with Istio"]
-  Agentic["Agentic Retrieval extension"] --> Gateway
+  Agentic["Agents and Tools extension"] --> Gateway
   Gateway --> EPP["Endpoint Picker for vLLM"]
   EPP --> VLLM["vLLM ModelDeployment"]
   Gateway --> ONNX["ONNX-GenAI ModelDeployment"]
@@ -29,7 +29,7 @@ graph TB
 | Layer | Production decision | Learn source |
 | --- | --- | --- |
 | Azure Local and AKS Arc | Run a Kubernetes cluster on Azure Local, registered with Azure Arc as a `connectedClusters` resource. Kubernetes must be version 1.29 or later. | [Requirements](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/concept-requirements) |
-| Foundry Local extension | Install the `microsoft.foundry` Arc extension after preview access is approved. The extension's managed identity requires the Azure Reader role at the Arc-enabled Kubernetes cluster scope as of [September 2026](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/whats-new#september-2026). | [What's new](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/whats-new#september-2026) |
+| Foundry Local extension | Install the `microsoft.foundry` Arc extension after checking deployment prerequisites. The extension's managed identity requires the Azure Reader role at the Arc-enabled Kubernetes cluster scope as of [September 2026](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/whats-new#september-2026). | [What's new](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/whats-new#september-2026) |
 | Model lifecycle | Use `ModelDeployment` resources for running endpoints. The operator reconciles resources and continuously checks deployment health. | [Inference operator](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/concept-inference-operator) |
 | Traffic ingress | Route model traffic through Kubernetes Gateway API with Istio. This replaced the NGINX ingress data path in [July 2026](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/whats-new#july-2026). | [TLS and Gateway API](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/how-to-configure-tls-authentication) |
 | Agentic Retrieval | Deploy `microsoft.arc.rag` for the agentic RAG layer. It calls a Foundry Local or BYOM OpenAI-compatible chat completions endpoint. | [Agentic Retrieval requirements](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/requirements) |
@@ -58,7 +58,7 @@ For multi-replica vLLM deployments, Foundry Local uses an Endpoint Picker (EPP) 
 
 ## Authentication and authorization
 
-Foundry Local supports three data-plane authentication methods in preview. API keys and Microsoft Entra ID can coexist on the same endpoint. [Kubernetes service account token authentication was added in September 2026](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/whats-new#september-2026) for in-cluster callers.
+Foundry Local supports three data-plane authentication methods. API keys and Microsoft Entra ID can coexist on the same endpoint. [Kubernetes service account token authentication was added in September 2026](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/whats-new#september-2026) for in-cluster callers.
 
 | Method | Best fit | Authorization behavior |
 | --- | --- | --- |
@@ -68,9 +68,13 @@ Foundry Local supports three data-plane authentication methods in preview. API k
 
 API key authentication works inside the cluster without external connectivity. Service account token authentication does not require Azure connectivity, but the inference pod must reach the Kubernetes API. Entra ID depends on Microsoft Entra ID and Azure Resource Manager, with short-term caches for signing keys and RBAC results.
 
+Enable `satAuth.enabled` on the extension and opt in each deployment through `spec.authenticationMethods`. Only health paths are public when authentication is enabled; `/v1/models` and `/v1/model` require authentication ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/concept-authentication-authorization)).
+
+All ModelDeployments must use the extension/operator release namespace, normally `foundry-local-operator`. Client pods may use another namespace in the same cluster ([upgrade guidance](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/how-to-update-arc-extension)).
+
 ## Region and platform constraints
 
-Foundry Local is available as an Azure Arc extension in [18 named Azure regions](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview#supported-regions). Region support is a preview-era deployment constraint, not a data residency guarantee. Put the Arc-enabled Kubernetes cluster in a supported region, then enforce data placement through Azure Local, network, identity, and operational controls.
+Foundry Local is available as an Azure Arc extension in [the Azure regions listed in the current overview](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview#supported-regions). Region support is a deployment constraint, not a data residency guarantee. Put the Arc-enabled Kubernetes cluster in a supported region, then enforce data placement through Azure Local, network, identity, and operational controls.
 
 Disconnected deployments require [Azure Local Disconnected Operations 2604.3.0 or later](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/concept-requirements#on-premises-resources). The Foundry Local expansion pack imports extension images, Istio, Gateway API CRDs, Gateway API Inference Extension CRDs, EPP images, cert-manager, trust-manager, and model artifacts into the local `edgeartifacts` registry. Model expansion packs add more catalog models.
 
@@ -83,14 +87,16 @@ Agentic Retrieval requirements that shape the Foundry Local architecture include
 - The extension is `microsoft.arc.rag`.
 - All deployments require an external language model endpoint because Phi-3.5 and Mistral-7B are no longer bundled as of the [June 2026 rename release](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/whats-new#june-2026).
 - The recommended language model endpoint is GPT-OSS-20B through Foundry Local on Azure Local.
-- The cluster uses two GPUs for local embedding models, one for BGE-M3 text embeddings and one for CLIP ViT-L/14 image embeddings. Docling runs on CPU.
-- Deployment modes are `combined`, `agentic`, and `knowledge`.
+- Set `indexedSourcesEnabled=true` for ingestion, collections, and Indexed Sources MCP. CPU processing needs no embedding GPUs; GPU processing needs two, for BGE-M3 and CLIP. Docling runs on CPU.
+- Set `indexedSourcesEnabled=false` to omit the indexed-source stack. Core Agent Service workloads still deploy; `layerSelection` is replaced ([deployment guidance](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/deploy-overview)).
 - In the [July 2026](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/whats-new#july-2026) release, the cluster needs a CNI that enforces Kubernetes NetworkPolicy. Learn recommends Calico.
 
-Agentic Retrieval combined mode deploys more than 60 pods and needs [three Standard_D8s_v3 CPU workers, one GPU worker, at least 24 vCPU, and at least 96 GB RAM](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/requirements#minimum-cluster-node-capacity). Its recommended GPT-OSS-20B Foundry Local endpoint runs outside the Agentic Retrieval deployment and needs its own GPU. Learn gives [24 GB VRAM minimum and 48 GB VRAM recommended for production](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/requirements#hardware-requirements-gpt-oss-20b-via-foundry-local).
+The minimum worker guidance is [three Standard_D8s_v3 CPU workers, at least 24 vCPU, and 96 GB RAM](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/requirements#minimum-cluster-node-capacity), with or without indexing. GPU indexing adds two GPU workers. The recommended GPT-OSS-20B endpoint needs separate GPU capacity: [24 GB VRAM minimum and 48 GB recommended](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/requirements#hardware-requirements-gpt-oss-20b-via-foundry-local).
 
 ## Sources
 
+- [Update the Foundry Local Azure Arc extension](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/how-to-update-arc-extension)
+- [Deploy Agents and Tools with Foundry Local](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/deploy-overview)
 - [What is Foundry Local on Azure Local?](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview)
 - [What's new in Foundry Local on Azure Local](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/whats-new)
 - [Requirements for Foundry Local on Azure Local](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/concept-requirements)

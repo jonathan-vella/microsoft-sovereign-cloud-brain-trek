@@ -1,7 +1,7 @@
 ---
 title: "Industry solutions knowledge check"
 description: "Scenario questions for financial services, healthcare, government, and critical infrastructure sovereign architectures."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 10
 ---
@@ -31,12 +31,12 @@ A financial-services customer asks to require Managed HSM external key managemen
 
 - A) Require it everywhere because EKM is generally available in all Microsoft clouds.
 - B) Use it only for Azure Government because that is the only supported environment.
-- C) Treat it as an exception path because EKM is preview, gated, and excludes Azure Government and Azure China.
+- C) Treat it as an exception path because EKM adds external dependencies and excludes Azure Government and Azure China.
 - D) Replace Managed HSM with software keys because FIPS validation is not available.
 
 <KnowledgeCheck answer="C" reference="/level-300/module-07-industry-solutions/financial-services/">
 
-C is correct because [Managed HSM external key management](https://learn.microsoft.com/azure/key-vault/managed-hsm/external-key-management-overview) is preview, gated through the Microsoft account team, and excludes Azure Government and Azure China. A is wrong because the feature is not generally available everywhere. B is wrong because Azure Government is excluded from the preview. D is wrong because Managed HSM key sovereignty is documented as [FIPS 140-3 Level 3](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/external-key-management).
+C is correct because [Managed HSM EKM](https://learn.microsoft.com/azure/key-vault/managed-hsm/external-key-management-overview) adds customer-operated dependencies and excludes Azure Government and Azure China. It is GA for public Azure after subscription feature registration, without the former revenue gate. A overstates cloud coverage. B names an excluded cloud. D ignores Managed HSM's documented [FIPS 140-3 Level 3 validation](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/external-key-management).
 
 </KnowledgeCheck>
 
@@ -149,18 +149,20 @@ B is correct because the [Azure IoT Operations overview](https://learn.microsoft
 
 A critical infrastructure customer wants Azure Local disconnected operations and AKS workloads under the same GA assumption. What should the architect document?
 
-- A) Azure Local disconnected operations require Azure Local 2602 or later, but AKS on Azure Local with disconnected operations remains preview.
+- A) Azure Local disconnected operations require Azure Local 2602 or later, and disconnected AKS is GA from release 2609.
 - B) Both Azure Local disconnected operations and AKS disconnected operations are retired.
 - C) AKS disconnected operations are GA only on Azure Government.
 - D) The status does not matter if the site uses private endpoints.
 
 <KnowledgeCheck answer="A" reference="/level-300/module-07-industry-solutions/critical-infrastructure/">
 
-A is correct because Microsoft documents Azure Local disconnected operations as requiring [Azure Local 2602 or later](https://learn.microsoft.com/azure/azure-local/manage/disconnected-operations-overview), while [AKS on Azure Local with disconnected operations](https://learn.microsoft.com/azure/aks-hybrid-edge/local/disconnected-operations/overview) is preview. B, C, and D are not Microsoft-documented status statements.
+A is correct because Microsoft documents Azure Local disconnected operations as requiring [Azure Local 2602 or later](https://learn.microsoft.com/azure/azure-local/manage/disconnected-operations-overview), while [AKS on Azure Local with disconnected operations is GA from 2609](https://learn.microsoft.com/azure/azure-local/manage/disconnected-operations-whats-new#features-and-improvements-in-2609). B, C, and D are not Microsoft-documented status statements.
 
 </KnowledgeCheck>
 
 ## Sources
+
+- [What's new in disconnected operations](https://learn.microsoft.com/azure/azure-local/manage/disconnected-operations-whats-new)
 
 - [What is DORA?](https://learn.microsoft.com/compliance/dora/dora-what-is-dora)
 - [What is Managed HSM external key management?](https://learn.microsoft.com/azure/key-vault/managed-hsm/external-key-management-overview)

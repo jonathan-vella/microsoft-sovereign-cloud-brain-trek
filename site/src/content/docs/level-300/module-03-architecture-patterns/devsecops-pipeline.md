@@ -1,7 +1,7 @@
 ---
 title: "DevSecOps pipeline"
 description: "Build DevSecOps pipelines that block insecure code, exposed secrets, and noncompliant sovereign infrastructure before deployment."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 5
 ---
@@ -85,7 +85,7 @@ Use Defender for Cloud to connect preproduction findings to runtime posture:
 
 Cloud-hosted build agents are often wrong for sovereign targets because they cannot reach private endpoints or disconnected environments, and they can move build artifacts through unapproved locations. Azure Pipelines documentation defines an agent as computing infrastructure with agent software that runs one job at a time, and Azure Pipelines supports different agent types ([source](https://learn.microsoft.com/azure/devops/pipelines/agents/agents?view=azure-devops)). Use self-hosted agents inside the approved network when deployments target private Azure regions, Azure Local, or disconnected sites.
 
-For GitHub-based sovereign private cloud, GitHub Enterprise Local is in preview and runs GitHub Enterprise Server on Azure Local infrastructure ([source](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview)). The preview page states that it supports GitHub Actions with self-hosted runners for fully offline pipelines, GitHub Packages, and GitHub Advanced Security, with repositories, metadata, artifacts, and execution on customer-owned infrastructure. State the preview status in any architecture that depends on it.
+For GitHub-based sovereign private cloud, GitHub Enterprise Local is generally available and runs GitHub Enterprise Server on Azure Local infrastructure ([source](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview)). The Learn page states that it supports GitHub Actions with self-hosted runners for fully offline pipelines, GitHub Packages, and GitHub Advanced Security, with repositories, metadata, artifacts, and execution on customer-owned infrastructure. Record the GA status and plan GitHub Enterprise Server upgrades separately from Azure Local. Actions also needs external object storage, which can be a local S3-compatible service in a disconnected deployment.
 
 Deployment design:
 
@@ -110,7 +110,7 @@ For customer-managed keys, keep key deployment separate from application deploym
 
 Security gates can slow delivery if every warning blocks every deployment. Define which findings block immediately and which create a time-bound exception. For example, exposed secrets and unapproved regions should block. A low-severity dependency with no reachable code path might create a tracked risk item.
 
-Disconnected pipelines improve sovereignty but increase operations work. You need local package mirrors, base image management, malware scanning, license review, certificate rotation, and patch import procedures. If the disconnected environment uses GitHub Enterprise Local, remember it is currently preview ([source](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview)) and plan for feature limits, upgrades, and support terms.
+Disconnected pipelines improve sovereignty but increase operations work. You need local package mirrors, base image management, malware scanning, license review, certificate rotation, and patch import procedures. If the disconnected environment uses GitHub Enterprise Local, remember it is generally available ([source](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview)) and plan for feature limits, upgrades, and support terms.
 
 Policy as code can drift from runtime policy. Keep policy definitions in source control, deploy policy through the same reviewed process, and periodically compare assignments in Azure with the repository. A passing pull request is not enough if production policy was changed manually.
 
@@ -122,5 +122,5 @@ Policy as code can drift from runtime policy. Keep policy definitions in source 
 - [Set up code scanning](https://learn.microsoft.com/azure/devops/repos/security/github-advanced-security-code-scanning?view=azure-devops)
 - [Set up secret scanning](https://learn.microsoft.com/azure/devops/repos/security/github-advanced-security-secret-scanning?view=azure-devops)
 - [Azure Pipelines agents](https://learn.microsoft.com/azure/devops/pipelines/agents/agents?view=azure-devops)
-- [What is GitHub Enterprise Local? (preview)](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview)
+- [What is GitHub Enterprise Local?](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview)
 - [Sovereign Landing Zone implementation options](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/implementation-options)

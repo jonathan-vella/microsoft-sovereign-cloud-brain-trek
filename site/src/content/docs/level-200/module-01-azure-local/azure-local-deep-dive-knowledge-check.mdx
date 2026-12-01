@@ -1,7 +1,7 @@
 ---
 title: "Knowledge check: Azure Local architecture"
 description: "Check your understanding of Azure Local deployment types, rack-aware clustering, releases, hardware, HA, networking, VM tiers, and AKS."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 99
 ---
@@ -81,7 +81,7 @@ A connected Azure Local site loses Azure connectivity for 12 days because of an 
 
 <KnowledgeCheck answer="A" reference="/level-200/module-01-azure-local/azure-local-architecture-deep-dive/">
 
-A is correct because connected operations tolerate intermittent disconnections up to 30 days without affecting running workloads. B is wrong because 24 hours is not the documented limit. C is wrong because disconnected operations is a procured and planned mode, not an automatic conversion. D is wrong because AKS under disconnected operations is still preview.
+A is correct because connected operations tolerate intermittent disconnections up to 30 days without affecting running workloads. B is wrong because 24 hours is not the documented limit. C is wrong because disconnected operations is a procured and planned mode, not an automatic conversion. D is wrong because disconnected mode requires its own planned control plane, not an automatic conversion.
 
 </KnowledgeCheck>
 

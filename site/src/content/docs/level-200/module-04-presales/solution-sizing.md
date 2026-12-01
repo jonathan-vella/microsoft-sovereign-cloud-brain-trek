@@ -1,7 +1,7 @@
 ---
 title: "Solution sizing"
 description: "Build a sizing model for Azure Local, disconnected operations, Microsoft 365 Local, Foundry Local, and Agentic Retrieval."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 3
 ---
@@ -26,7 +26,7 @@ The [Azure Local deployment-type guide](https://learn.microsoft.com/azure/azure-
 | --- | --- | --- |
 | Hyperconverged | 1 to 16 machines, with rack-aware clusters capped at 8 machines | Good default when compute and storage scale together. Check whether rack awareness lowers the maximum. |
 | Disaggregated | 1 to 64 machines with SAN storage | Use when compute and storage grow at different rates or storage procurement is separate. |
-| Multi-rack | Prescriptive racks that scale to hundreds of machines, with shared fact-pack guidance of up to 128 nodes per instance | Use for large rack-scale environments, but do not size Microsoft 365 Local or GitHub Enterprise Local on this type. |
+| Multi-rack | Prescriptive racks that scale to hundreds of machines per instance | Use for large rack-scale environments, but do not size Microsoft 365 Local or GitHub Enterprise Local on this type. |
 | Small form factor | Compact appliance for space and power constrained sites | Use for branch or edge. AI workloads and Foundry Local are preview on this type. |
 
 [Disconnected operations is a connectivity mode](https://learn.microsoft.com/azure/azure-local/plan/find-your-deployment-type), not a fifth deployment type. It applies to hyperconverged and disaggregated deployments.
@@ -59,7 +59,7 @@ The proof-of-concept patterns can emphasize management, workload, or multi-clust
 
 ## Foundry Local GPU sizing
 
-[Foundry Local on Azure Local is in preview](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/concept-requirements). It runs on AKS Arc on Azure Local and supports CPU-backed and GPU-backed model deployments.
+[Foundry Local on Azure Local](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/concept-requirements). It runs on AKS Arc on Azure Local and supports CPU-backed and GPU-backed model deployments.
 
 Foundry Local sizing starts with worker node capacity:
 
@@ -75,15 +75,15 @@ The default model cache persistent volume claim is 100 GiB. Increase model cache
 
 ## Agentic Retrieval sizing
 
-[Agentic Retrieval in Foundry Local is in preview](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/requirements). It does not bundle a language model. You provide an OpenAI-compatible chat completions endpoint, with GPT-OSS-20B via Foundry Local on Azure Local recommended in the Learn requirements.
+[Agents and Tools with Foundry Local](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/requirements). It does not bundle a language model. You provide an OpenAI-compatible chat completions endpoint, with GPT-OSS-20B via Foundry Local on Azure Local recommended in the Learn requirements.
 
 | Requirement | Minimum or recommended value |
 | --- | --- |
-| Combined mode cluster capacity | 3 Standard_D8s_v3 CPU workers plus 1 GPU worker, 24+ total vCPU, 96+ GB RAM, and 60+ pods |
-| Knowledge-only mode cluster capacity | 2 Standard_D8s_v3 CPU workers, 0 to 1 GPU worker, 16 total vCPU, and 64 GB RAM |
-| Embedding GPUs | 2 GPU-enabled VMs in the node pool, one for BGE-M3 text embedding and one for CLIP ViT-L/14 image processing |
+| CPU worker capacity | 3 Standard_D8s_v3 workers, at least 24 vCPU and 96 GB RAM, with or without indexing |
+| Indexed-source setting | `indexedSourcesEnabled` replaces `layerSelection`; core Agent Service always deploys |
+| Embedding GPUs | GPU indexing adds 2 GPU workers for BGE-M3 and CLIP; CPU processing needs none |
 | Language model endpoint | Required in all modes |
-| NFS data source | Required for combined and knowledge modes, not required for agentic mode |
+| NFS data source | Optional, required only when ingesting from NFS |
 
 If the language model endpoint is GPT-OSS-20B on Foundry Local, size it separately:
 
@@ -94,7 +94,7 @@ If the language model endpoint is GPT-OSS-20B on Foundry Local, size it separate
 | RAM | 32 GB | 64 GB |
 | Storage | At least 50 GB | 50 to 100 GB per replica |
 
-Combined mode therefore needs capacity for the Agentic Retrieval CPU and embedding workers plus the separate language model GPU endpoint.
+GPU indexing therefore needs embedding workers plus a separate model GPU. CPU indexing removes embedding GPU demand, not the model endpoint's requirements.
 
 ## Microsoft 365 Local sizing
 
@@ -117,10 +117,10 @@ This example shows how to label sourced facts and assumptions. It is not a recom
 | Deployment type | Hyperconverged | Assumption based on need for Microsoft 365 Local and GitHub Enterprise Local, which are supported on hyperconverged and disaggregated only. |
 | Cluster size | 6 Azure Local machines | Example assumption. Validate with Azure Local sizer and partner tools. |
 | Connectivity mode | Connected | Assumption. Customer can meet the 30-day outbound connectivity requirement. |
-| AI workload | Foundry Local on Azure Local | Preview status from Microsoft Learn. |
+| AI workload | Foundry Local on Azure Local | Check feature-specific status in the [current release notes](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/whats-new). |
 | Foundry Local worker baseline | 2 Standard_D8s_v3 workers | Recommended worker size and high availability direction from Learn. |
-| Agentic Retrieval mode | Combined mode | Example assumption for knowledge plus agents. |
-| Agentic Retrieval cluster capacity | 3 Standard_D8s_v3 CPU workers plus 1 GPU worker | Learn minimum for combined mode. |
+| Indexed-source setting | `indexedSourcesEnabled=true`, GPU processing | Example assumption for local text and image indexing. |
+| Agentic Retrieval cluster capacity | 3 Standard_D8s_v3 CPU workers plus 2 GPU workers | Minimum worker guidance for GPU indexing. |
 | GPT-OSS-20B endpoint | 1 NVIDIA GPU with at least 48 GB VRAM | Learn recommended production value. |
 | Microsoft 365 Local | Partner-sized | Learn requires certified partner deployment on Azure Local Premier Solution. |
 
@@ -134,7 +134,13 @@ Use this format in a customer proposal so reviewers can separate documented prod
 - Microsoft 365 Local and GitHub Enterprise Local restrict deployment type choice.
 - AI sizing cannot be completed from user count alone. Measure model, context window, concurrency, document size, retrieval mode, and latency targets.
 
+Current [Azure Local scalability guidance](https://learn.microsoft.com/azure/azure-local/scalability-deployments#multi-rack-deployments) describes hundreds of machines per multi-rack instance. Size the validated deployment rather than carrying forward the older 128-node planning figure.
+
 ## Sources
+
+- [What's new](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/whats-new)
+
+- [Scalability deployments](https://learn.microsoft.com/azure/azure-local/scalability-deployments)
 
 - [Find your Azure Local deployment type](https://learn.microsoft.com/azure/azure-local/plan/find-your-deployment-type)
 - [What are hyperconverged deployments of Azure Local?](https://learn.microsoft.com/azure/azure-local/overview/hyperconverged-overview)

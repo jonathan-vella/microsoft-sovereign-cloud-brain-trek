@@ -1,7 +1,7 @@
 ---
 title: "Pre-sales solution design"
 description: "Turn discovery findings into a Microsoft Sovereign Cloud design that matches deployment model, connectivity, workload, and control needs."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 2
 ---
@@ -30,7 +30,7 @@ Common design elements include:
 - Sovereign Landing Zone policy assignments and management group structure.
 - Data Guardian when the customer needs EU and EFTA monitoring of Microsoft remote access.
 - Customer Lockbox when the customer needs explicit approval for Microsoft support access to supported services.
-- Azure Key Vault Managed HSM for key sovereignty, or External Key Management preview when the key encryption key must be held outside Microsoft.
+- Azure Key Vault Managed HSM for key sovereignty, or External Key Management when the key encryption key must be held outside Microsoft.
 - Confidential computing when workloads need hardware-backed protection in use.
 
 Use this model when the customer's requirement is control, evidence, and region scope, not ownership of the physical platform.
@@ -43,8 +43,8 @@ Use this model when the customer's requirement is control, evidence, and region 
 | --- | --- | --- |
 | Azure Local | Infrastructure for VMs, AKS enabled by Azure Arc, connected operations, and disconnected operations. | Choose the deployment type before sizing. Workload support changes by type. |
 | Microsoft 365 Local | Runs Exchange Server, SharePoint Server, and Skype for Business Server Subscription Editions on Azure Local. | Generally available, deployed on Azure Local Premier Solutions through a certified Microsoft 365 Local solution partner. |
-| Foundry Local on Azure Local | Runs local model serving on an Arc-enabled Kubernetes cluster. | In preview and request-only during preview. Size GPU, Kubernetes, gateway, certificate, and model cache requirements. |
-| Agentic Retrieval in Foundry Local | Adds local knowledge and agentic retrieval services on AKS Arc. | In preview. Combined mode needs embedding GPUs and a separate language model endpoint. |
+| Foundry Local on Azure Local | Runs local model serving on an Arc-enabled Kubernetes cluster. | Check current feature status. Size GPU, Kubernetes, gateway, certificate, and model cache requirements. |
+| Agentic Retrieval in Foundry Local | Adds local knowledge and agentic retrieval services on AKS Arc. | Platform GA; Agent Service and disconnected operations remain preview. CPU indexing needs no embedding GPUs ([Learn](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/overview)). |
 | GitHub Enterprise Local | Runs supported GitHub Enterprise workloads on Azure Local. | Supported on hyperconverged and disaggregated deployment types only. |
 
 For the full private cloud architecture, link the design review to [private cloud stack architecture](/level-200/module-07-sovereign-private-cloud-stack/private-cloud-stack-architecture/).
@@ -57,7 +57,7 @@ For the full private cloud architecture, link the design review to [private clou
 | --- | --- | --- | --- |
 | Hyperconverged | 1 to 16 machines. Rack-aware clusters have a maximum of 8 machines. | Most general private cloud designs where compute and storage scale together. | Supports Microsoft 365 Local, GitHub Enterprise Local, Azure Local VMs, AKS, SQL Server, Azure Virtual Desktop, AI workloads, and Foundry Local. |
 | Disaggregated | 1 to 64 machines with SAN storage. | Designs where compute and storage scale at different rates. | Supports Microsoft 365 Local and GitHub Enterprise Local. |
-| Multi-rack | Rack-scale deployments up to hundreds of machines per the deployment-type article, with shared fact-pack guidance of up to 128 nodes per instance. | Large, prescriptive, rack-integrated environments. | Does not support Microsoft 365 Local or GitHub Enterprise Local. |
+| Multi-rack | Rack-scale deployments with hundreds of machines per instance. | Large, prescriptive, rack-integrated environments. | Does not support Microsoft 365 Local or GitHub Enterprise Local. |
 | Small form factor | Compact appliance for space and power constrained sites. | Retail, branch, and edge sites that need a small footprint. | AI workloads and Foundry Local are supported only as preview. Microsoft 365 Local and GitHub Enterprise Local are not supported. |
 
 :::caution[Workload support changes the answer]
@@ -102,9 +102,9 @@ Preview status affects contracts, support expectations, and go-live plans.
 
 | Capability | Current status | Design action |
 | --- | --- | --- |
-| Foundry Local on Azure Local | Preview and request-only during preview | Use it in proof-of-concept or controlled production planning only after account-team review. |
-| Agentic Retrieval in Foundry Local | Preview | Size its own CPU and embedding GPU workers, then add a separate language model endpoint. |
-| AKS on Azure Local with disconnected operations | Preview | Do not position disconnected AKS as fully GA. Confirm acceptable preview risk. |
+| Foundry Local on Azure Local | Check current feature status | Check supported hardware, runtimes, deployment prerequisites, and support terms. |
+| Agents and Tools with Foundry Local | Platform GA; Agent Service and disconnected operations preview | Size CPU and optional embedding GPU workers, then add a separate language model endpoint. |
+| AKS on Azure Local with disconnected operations | GA from 2609 | Check workload and platform prerequisites separately ([Learn](https://learn.microsoft.com/azure/azure-local/manage/disconnected-operations-whats-new)). |
 | Small form factor AI workloads and Foundry Local | Preview on small form factor | Use for edge validation only when the customer accepts preview status. |
 
 ## Design review checklist
@@ -119,7 +119,13 @@ Before leaving the design phase, confirm these items:
 - Sizing inputs are measurable, not estimated from broad labels such as "medium" or "critical".
 - Commercial assumptions are separated from technical requirements.
 
+Current [Azure Local scalability guidance](https://learn.microsoft.com/azure/azure-local/scalability-deployments#multi-rack-deployments) describes hundreds of machines per multi-rack instance. Size the validated deployment rather than carrying forward the older 128-node planning figure.
+
 ## Sources
+
+- [Overview](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/overview)
+- [What's new in disconnected operations](https://learn.microsoft.com/azure/azure-local/manage/disconnected-operations-whats-new)
+- [Scalability deployments](https://learn.microsoft.com/azure/azure-local/scalability-deployments)
 
 - [What is Sovereign Public Cloud?](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/overview-sovereign-public-cloud)
 - [What is Sovereign Private Cloud?](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/overview/sovereign-private-cloud)

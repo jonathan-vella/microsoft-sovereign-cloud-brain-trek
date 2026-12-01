@@ -1,7 +1,7 @@
 ---
 title: "Knowledge check: Sovereign Public Cloud controls"
 description: "Ten scenario questions covering EU Data Boundary scope, Data Guardian, Customer Lockbox, EKM, confidential computing, and policy."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 99
 ---
@@ -42,7 +42,7 @@ B is correct because Dynamics 365 and Power Platform require both the EU and EFT
 
 ## Question 3: Data Guardian versus Customer Lockbox
 
-A regulator asks for evidence that Microsoft remote access to in-scope European systems is monitored by European-resident Microsoft personnel and written to a tamper-evident ledger. Which control best fits?
+A regulator asks for trusted-partner oversight of qualifying Microsoft remote access to in-scope European systems, with Production Touch Ledger evidence. Which control best fits?
 
 - A) Customer Lockbox
 - B) Data Guardian
@@ -51,7 +51,7 @@ A regulator asks for evidence that Microsoft remote access to in-scope European 
 
 <KnowledgeCheck answer="B" reference="/level-200/module-06-sovereign-public-cloud-controls/data-guardian-and-lockbox/">
 
-B is correct because Data Guardian provides European-resident oversight of Microsoft remote access and tamper-evident logging. A is wrong because Customer Lockbox is a customer approval workflow for eligible customer data access requests. C is about external key custody. D is about attestation-gated key release.
+B is correct because [Data Guardian](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/data-guardian) uses authorized EU-resident trusted-partner personnel, not Microsoft staff, for oversight. Production Touch Ledger supplies tamper-evident records. A concerns customer approval of eligible data access. C concerns external key custody. D concerns attestation-gated release.
 
 </KnowledgeCheck>
 
@@ -81,22 +81,22 @@ A bank needs customer-controlled, single-tenant HSM-backed keys with FIPS 140-3 
 
 <KnowledgeCheck answer="A" reference="/level-200/module-06-sovereign-public-cloud-controls/encryption-key-management/">
 
-A is correct because Managed HSM provides single-tenant HSM isolation, FIPS 140-3 Level 3 validation, and customer-controlled security domains. B is wrong because EKM is a preview, gated, last-resort pattern for mandates that require the key-encryption key outside Microsoft infrastructure. C and D do not meet the stated control requirement.
+A is correct because Managed HSM meets the stated isolation and key-control needs without an external HSM dependency. [EKM is GA](https://learn.microsoft.com/azure/key-vault/managed-hsm/external-key-management-overview), but adds external infrastructure when key custody outside Microsoft isn't required. C and D don't meet the stated requirement.
 
 </KnowledgeCheck>
 
-## Question 6: EKM preview limits
+## Question 6: EKM limits
 
 A customer wants Managed HSM External Key Management for signing operations and Secure Key Release. What should you tell them?
 
-- A) EKM preview supports sign, verify, and Secure Key Release.
-- B) EKM preview supports only `wrapKey` and `unwrapKey`; sign, verify, encrypt, decrypt, Secure Key Release, and Confidential VM launch scenarios are out of scope.
-- C) EKM preview is available in Azure Government.
-- D) EKM preview has the same SLA as Managed HSM keys.
+- A) EKM supports sign, verify, and Secure Key Release.
+- B) EKM supports only `wrapKey` and `unwrapKey`; signing and Secure Key Release are unsupported.
+- C) EKM is available in Azure Government.
+- D) The Microsoft SLA covers the external HSM and customer-operated proxy end to end.
 
 <KnowledgeCheck answer="B" reference="/level-200/module-06-sovereign-public-cloud-controls/encryption-key-management/">
 
-B is correct because the EKM preview supports only wrap and unwrap operations and excludes SKR and signing scenarios. A states unsupported operations. C is wrong because Azure Government and Azure China are out of scope for the preview. D is wrong because external keys have no SLA.
+B is correct according to the [EKM limits](https://learn.microsoft.com/azure/key-vault/managed-hsm/external-key-management-overview). A states unsupported operations. C names an excluded cloud. D overstates SLA scope: Microsoft's service boundary is covered, not customer or vendor external components.
 
 </KnowledgeCheck>
 
@@ -132,16 +132,16 @@ A is correct because confidential containers on Azure Container Instances suppor
 
 ## Question 9: Sovereign Control Panel evidence
 
-An auditor asks whether the posture view is only based on Azure Policy aliases. Which answer is correct for Sovereign Control Panel?
+An architect selects controls in a Sovereign Control Panel view. What does that selection do in the public preview?
 
-- A) SCP only reads Azure Policy aliases.
-- B) SCP combines Azure Policy evaluations with direct resource configuration reads.
-- C) SCP replaces all Azure Policy assignments.
-- D) SCP is the old name for Regulated Environment Management.
+- A) It automatically denies every noncompliant deployment.
+- B) It configures assessment with non-enforcing policy assignments.
+- C) It replaces all Azure Policy enforcement.
+- D) It configures disaster recovery and proves workload RTO.
 
 <KnowledgeCheck answer="B" reference="/level-200/module-06-sovereign-public-cloud-controls/sovereign-control-panel-and-policy/">
 
-B is correct because SCP combines Azure Policy results with direct resource configuration reads. A is too narrow. C is wrong because Azure Policy still enforces and audits controls. D reverses the rename. Regulated Environment Management is now Sovereign Control Panel.
+B is correct according to the [public preview guidance](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/sovereign-control-panel). A and C confuse assessment with enforcement. D confuses continuity assessment with recovery configuration and testing.
 
 </KnowledgeCheck>
 
@@ -165,7 +165,7 @@ B is correct because the module uses the exact names from the Azure Policy built
 - [What is the EU Data Boundary?](https://learn.microsoft.com/privacy/eudb/eu-data-boundary-learn)
 - [What is Data Guardian?](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/data-guardian)
 - [Customer Lockbox for Microsoft Azure](https://learn.microsoft.com/azure/security/fundamentals/customer-lockbox-overview)
-- [What is Managed HSM external key management? (preview)](https://learn.microsoft.com/azure/key-vault/managed-hsm/external-key-management-overview)
+- [What is Managed HSM external key management?](https://learn.microsoft.com/azure/key-vault/managed-hsm/external-key-management-overview)
 - [Azure confidential computing offerings](https://learn.microsoft.com/azure/confidential-computing/overview-azure-products)
 - [Confidential containers on Azure Container Instances](https://learn.microsoft.com/azure/container-instances/container-instances-confidential-overview)
 - [Sovereign Control Panel (SCP)](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/sovereign-control-panel)

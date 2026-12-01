@@ -1,7 +1,7 @@
 ---
 title: "Level 200 visual specifications"
 description: "Internal specifications for the Level 200 diagrams: the SVG files, the Mermaid diagrams, their sources, and the retired assets they replace."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   hidden: true
 ---
@@ -29,10 +29,10 @@ that stay on disk only so their URLs keep working.
 | `storage-spaces-direct-2026.svg` | [Azure Local architecture deep dive](/level-200/module-01-azure-local/azure-local-architecture-deep-dive/) | Hyperconverged storage path: machines with direct-attached drives, the storage bus, the shared pool, resiliency (mirror, dual parity, fault domains), CSV volumes, and Azure Local VMs and AKS. Notes that SAN-backed designs use the disaggregated or multi-rack types. | `storage-spaces-direct.svg` |
 | `sdn-architecture-2026.svg` | [Azure Local advanced networking](/level-200/module-01-azure-local/azure-local-advanced-networking/) | SDN enabled by Azure Arc (2506 or later): Azure portal, CLI, and ARM manage logical networks and NSGs through Azure Arc. Network Controller runs as a Failover Cluster service. Virtual networks, SLB, VPN, and L3/GRE gateways are marked as not supported. | `sdn-architecture.svg` |
 | `enterprise-arc-topology-2026.svg` | [Arc enterprise patterns](/level-200/module-02-arc/arc-enterprise-patterns/) | Azure landing zone governance (management groups, Azure Policy, RBAC, tags, cost) over Arc resource groups, private cloud operations through Arc resource bridge (Azure Local, VMware vSphere 7.0 or 8.0, SCVMM), and connectivity choices (Arc gateway, Private Link, ExpressRoute or VPN). | `enterprise-arc-topology.svg` |
-| `foundry-local-agentic-retrieval-2026.svg` | [Foundry Local deployment](/level-200/module-03-foundry-local/foundry-local-deployment/) | Azure Local with an AKS Arc cluster hosting two sibling Arc extensions: Foundry Local (inference operator, Model and ModelDeployment CRDs, ONNX Runtime or vLLM) and Agentic Retrieval `microsoft.arc.rag` (ingestion, Collections on Milvus and Postgres, agents runtime, MCP server with six search tools, chat UI). | `edge-rag-implementation.svg` |
+| `foundry-local-agentic-retrieval-2026-12.svg` | [Foundry Local deployment](/level-200/module-03-foundry-local/foundry-local-deployment/) | Azure Local with an AKS Arc cluster hosting two sibling Arc extensions: Foundry Local (inference operator, Model and ModelDeployment CRDs, ONNX Runtime or vLLM) and Agentic Retrieval `microsoft.arc.rag` (ingestion, Collections on Milvus and Postgres, agents runtime, MCP server with six search tools, chat UI). | `edge-rag-implementation.svg` |
 | `compliance-security-patterns-2026.svg` | [Compliance and security patterns](/level-200/module-05-compliance/compliance-security-patterns/) | Requirements (NIS2, DORA, GDPR, EU AI Act, FedRAMP, sovereign control levels) mapped to Defender for Cloud, Azure Policy, Compliance Manager, Microsoft Entra and Arc, then to evidence outputs. | `security-patterns-matrix.svg` |
 | `fedramp-boundaries-2026.svg` | [FedRAMP compliance](/level-200/module-05-compliance/fedramp-compliance/) | Azure commercial and Azure Government FedRAMP High P-ATO scope, the three US Gov regions (only Virginia with availability zones), the two DoD regions, Azure Government Secret, and Azure Government Top Secret. | `fedramp-control-families.svg` |
-| `encryption-key-hierarchy-2026.svg` | [Encryption key management](/level-200/module-06-sovereign-public-cloud-controls/encryption-key-management/) | Managed HSM (FIPS 140-3 Level 3, customer-controlled security domain) and the EKM preview path through a customer-run EKM Proxy (wrapKey and unwrapKey only), wrapping data-encryption keys for storage, confidential compute with Secure Key Release, and evidence. | `encryption-key-hierarchy.svg` |
+| `encryption-key-hierarchy-2026-12.svg` | [Encryption key management](/level-200/module-06-sovereign-public-cloud-controls/encryption-key-management/) | Managed HSM (FIPS 140-3 Level 3, customer-controlled security domain) and the EKM path through a customer-run EKM Proxy (wrapKey and unwrapKey only), wrapping data-encryption keys for storage, confidential compute with Secure Key Release, and evidence. | `encryption-key-hierarchy.svg` |
 
 ## Mermaid diagrams
 

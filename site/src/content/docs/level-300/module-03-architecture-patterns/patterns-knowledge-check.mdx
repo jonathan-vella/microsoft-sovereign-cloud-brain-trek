@@ -1,7 +1,7 @@
 ---
 title: "Patterns knowledge check"
 description: "Check your architecture decisions for sovereign API, event, data mesh, recovery, and DevSecOps patterns."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 10
 ---
@@ -135,13 +135,13 @@ A is correct because Defender for Cloud DevOps security gives security teams vis
 A defense customer wants source control, packages, CI/CD execution, and advanced security scanning to run on customer-owned Azure Local infrastructure without internet connectivity. Which statement can the architect make from Microsoft Learn?
 
 - A) The Azure Local GitHub appliance is generally available and runs only in global Azure.
-- B) GitHub Enterprise Local is in preview ([source](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview)) and runs GitHub Enterprise Server on Azure Local, with GitHub Actions using self-hosted runners for offline pipelines.
+- B) GitHub Enterprise Local is generally available ([source](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview)) and runs GitHub Enterprise Server on Azure Local, with GitHub Actions using self-hosted runners for offline pipelines.
 - C) GitHub Advanced Security for Azure DevOps requires public GitHub repositories.
 - D) Azure Pipelines Microsoft-hosted agents are the only supported way to deploy to Azure Local.
 
 <KnowledgeCheck answer="B" reference="/level-300/module-03-architecture-patterns/devsecops-pipeline/">
 
-B is correct because Microsoft Learn labels GitHub Enterprise Local preview and says it runs GitHub Enterprise Server on Azure Local infrastructure ([source](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview)). The same page states it includes GitHub Actions with self-hosted runners for fully offline pipelines and GitHub Advanced Security. A gets the status and hosting model wrong. C is wrong because GitHub Advanced Security for Azure DevOps works with Azure Repos. D ignores self-hosted agents and runners.
+B is correct because Microsoft Learn labels GitHub Enterprise Local generally available and says it runs GitHub Enterprise Server on Azure Local infrastructure ([source](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview)). The same page states it includes GitHub Actions with self-hosted runners for fully offline pipelines and GitHub Advanced Security. A gets the status and hosting model wrong. C is wrong because GitHub Advanced Security for Azure DevOps works with Azure Repos. D ignores self-hosted agents and runners.
 
 </KnowledgeCheck>
 
@@ -156,4 +156,4 @@ B is correct because Microsoft Learn labels GitHub Enterprise Local preview and 
 - [Azure region pairs and nonpaired regions](https://learn.microsoft.com/azure/reliability/regions-paired)
 - [Reliability in Azure Key Vault Managed HSM](https://learn.microsoft.com/azure/reliability/reliability-managed-hsm)
 - [Overview of Microsoft Defender for Cloud DevOps security](https://learn.microsoft.com/azure/defender-for-cloud/defender-for-devops-introduction)
-- [What is GitHub Enterprise Local? (preview)](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview)
+- [What is GitHub Enterprise Local?](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview)

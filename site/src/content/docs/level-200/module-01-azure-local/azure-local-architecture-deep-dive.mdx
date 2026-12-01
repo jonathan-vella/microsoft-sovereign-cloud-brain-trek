@@ -1,7 +1,7 @@
 ---
 title: "Azure Local architecture deep dive"
 description: "Compare Azure Local deployment types, scale limits, release support, connected and disconnected operations, VM management tiers, and AKS design facts."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 1
 ---
@@ -24,7 +24,7 @@ Use the current deployment-type matrix from Microsoft Learn as the baseline. The
 | --- | --- | --- | --- |
 | Hyperconverged | 1 to 16 machines. Rack-aware hyperconverged deployments support up to 8 machines. | Compute and storage on the same machines, using hyperconverged storage. | Best for most sites that want the simplest operational model. Can run in connected or disconnected mode. |
 | Disaggregated | 1 to 64 machines. | Compute and storage scale separately by using SAN storage. | Use when storage demand grows differently from compute demand. Can run in connected or disconnected mode. |
-| Multi-rack | Up to 128 nodes per instance in current planning guidance, delivered as integrated racks that scale to hundreds of machines. | Main rack with network aggregation and SAN storage, plus three or more compute racks. | Requires Azure Local 2511 or later. The minimum footprint is four racks. The control plane is currently available in East US, Australia East, and South Central US ([Learn](https://learn.microsoft.com/azure/azure-local/multi-rack/multi-rack-overview)). |
+| Multi-rack | Integrated racks that scale to hundreds of machines in a single instance. | Main rack with network aggregation and SAN storage, plus three or more compute racks. | Requires Azure Local 2511 or later. The minimum footprint is four racks. The control plane is currently available in East US, Australia East, and South Central US ([Learn](https://learn.microsoft.com/azure/azure-local/multi-rack/multi-rack-overview)). |
 | Small form factor | Compact edge appliance. | Appliance-specific compact design. | Designed for space and power-constrained sites. AI workloads and Foundry Local on small form factor are preview-only ([Learn](https://learn.microsoft.com/azure/azure-local/plan/find-your-deployment-type#workload-availability-by-deployment-type)). |
 
 Disconnected operations is a connectivity mode, not a deployment type. Hyperconverged and disaggregated deployments can run connected or disconnected. Multi-rack and small form factor are connected-mode deployment types in the current deployment guidance.
@@ -39,7 +39,7 @@ Rack-aware clustering is not the same as multi-rack. Rack-aware clustering is a 
 
 ## Release train and support window
 
-Azure Local changed from an annual release cadence to monthly release trains such as 2607, 2608, and 2609 ([Learn](https://learn.microsoft.com/azure/azure-local/release-information-23h2#about-azure-local-releases)). A release train can include feature builds, cumulative builds, and quality builds. New deployments currently use build 12.2609.1003.7, with availability date 2026-09-11, on OS build 26100.33438 ([Learn](https://learn.microsoft.com/azure/azure-local/release-information-23h2#supported-versions-of-azure-local)).
+Azure Local changed from an annual release cadence to monthly release trains such as 2607, 2608, and 2609 ([Learn](https://learn.microsoft.com/azure/azure-local/release-information-23h2#about-azure-local-releases)). A release train can include feature builds, cumulative builds, and quality builds. As of 2026-12-01, new deployments use build 12.2611.1004.9, available 2026-11-20, on OS build 26100.33822 ([Learn](https://learn.microsoft.com/azure/azure-local/release-information-23h2#supported-versions-of-azure-local)).
 
 Keep each instance within six months of the latest release. Versions not updated within six months are unsupported, and Azure Stack HCI version 23H2 reached end of support in April 2026 ([Learn](https://learn.microsoft.com/azure/azure-local/release-information-23h2#os-version-23h2)).
 
@@ -47,7 +47,7 @@ Keep each instance within six months of the latest release. Versions not updated
 
 Connected operations use periodic connectivity to Azure for control plane activities. Azure Local tolerates intermittent disconnections up to 30 days without affecting running workloads ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/azure-local/connected-operations-overview#what-does-connected-mean)).
 
-Disconnected operations let an organization deploy and manage Azure Local without a connection to the Azure public cloud. Microsoft announced Azure Local disconnected operations as available in February 2026, aligned to Azure Local 2602 and later ([Microsoft blog](https://blogs.microsoft.com/blog/2026/02/24/microsoft-sovereign-cloud-adds-governance-productivity-and-support-for-large-ai-models-securely-running-even-when-completely-disconnected/)). The local control plane supports a subset of Azure Arc-enabled services, including Azure Local VMs, Arc-enabled servers, Azure Container Registry, Azure Key Vault, and Azure Policy. AKS enabled by Arc for Azure Local is listed as preview under disconnected operations ([Learn](https://learn.microsoft.com/azure/azure-local/manage/disconnected-operations-overview#supported-services)). Disconnected operations require an eligible agreement, Standard or higher support, a valid business need, Premier Solution hardware, and a dedicated management cluster.
+Disconnected operations let an organization deploy and manage Azure Local without a connection to the Azure public cloud. Microsoft announced Azure Local disconnected operations as available in February 2026, aligned to Azure Local 2602 and later ([Microsoft blog](https://blogs.microsoft.com/blog/2026/02/24/microsoft-sovereign-cloud-adds-governance-productivity-and-support-for-large-ai-models-securely-running-even-when-completely-disconnected/)). The local control plane supports a subset of Azure Arc-enabled services, including Azure Local VMs, Arc-enabled servers, Azure Container Registry, Azure Key Vault, and Azure Policy. AKS enabled by Arc for Azure Local is GA under disconnected operations from release 2609 ([Learn](https://learn.microsoft.com/azure/azure-local/manage/disconnected-operations-overview#supported-services)). Disconnected operations require an eligible agreement, Standard or higher support, a valid business need, Premier Solution hardware, and a dedicated management cluster.
 
 For deeper private-cloud sovereignty design, see [Disconnected operations design](/level-200/module-07-sovereign-private-cloud-stack/disconnected-operations-design/).
 
@@ -69,7 +69,11 @@ AKS on Azure Local support follows the Azure Local release train. For release 26
 
 Starting with the 2510 AKS on Azure Local release, KMS v2 is enabled by default on new cluster deployments. Existing clusters continue to use KMS v1 ([Learn](https://learn.microsoft.com/azure/aks-hybrid-edge/local/hyperconverged/encrypt-etcd-secrets#kms-v2-on-azure-local-2510-and-later)). Current training should assume Azure Linux 3.0 for new AKS planning, because Azure Linux 2.0 reached end of life on July 31, 2025 in the current research matrix.
 
+Current [Azure Local scalability guidance](https://learn.microsoft.com/azure/azure-local/scalability-deployments#multi-rack-deployments) describes hundreds of machines per multi-rack instance. Size the validated deployment rather than carrying forward the older 128-node planning figure.
+
 ## Sources
+
+- [Scalability deployments](https://learn.microsoft.com/azure/azure-local/scalability-deployments)
 
 - [Find your Azure Local deployment type](https://learn.microsoft.com/azure/azure-local/plan/find-your-deployment-type)
 - [Azure Local rack aware clustering overview](https://learn.microsoft.com/azure/azure-local/concepts/rack-aware-cluster-overview)

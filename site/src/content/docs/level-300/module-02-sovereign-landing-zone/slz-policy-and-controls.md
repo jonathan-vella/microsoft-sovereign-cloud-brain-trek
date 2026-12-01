@@ -1,7 +1,7 @@
 ---
 title: "SLZ policy and controls"
 description: "Map Sovereign Landing Zone control levels to Azure Policy initiatives, management group scope, exemptions, and posture reporting."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 2
 ---
@@ -103,9 +103,9 @@ Require an owner, approval reference, expiration date, and remediation plan for 
 
 ## Sovereign Control Panel posture
 
-Sovereign Control Panel is the current name for Regulated Environment Management. Microsoft Learn states that SCP uses a Discover, Control, and Act model. Discover provides an evidence-based view across residency, confidentiality, operational sovereignty, and continuity. Control sets and enforces sovereignty rules. Act helps teams prioritize sovereign risk and remediate drift.
+[Sovereign Control Panel is in public preview](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/sovereign-control-panel). It assesses residency, encryption, network, and continuity posture through non-enforcing policy assignments. Preview remediation covers eligible primary-resource residency findings; linked copies are assessment-only.
 
-SCP is not only a policy compliance screen. Microsoft states that it combines Azure Policy evaluations with direct resource configuration reads, so posture is not limited to resources with policy alias coverage. Use SCP as a posture view and evidence source, but keep policy assignments, parameters, and exemptions in the landing zone operating model.
+SCP doesn't enforce landing-zone configuration. Keep enforcement assignments, parameters, and exemptions in the landing-zone operating model. Continuity assessment doesn't configure disaster recovery or prove RTO and RPO ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/sovereign-control-panel)).
 
 ## Sources
 

@@ -1,7 +1,7 @@
 ---
 title: "Operational sovereignty"
 description: "Understand Microsoft access controls, customer-held keys, confidential computing, and Sovereign Control Panel as operational sovereignty concepts."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 4
 ---
@@ -26,7 +26,7 @@ Customer Lockbox is not a universal access gate. Microsoft documents exclusions 
 
 ### Data Guardian
 
-[Data Guardian](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/data-guardian) is a Sovereign Public Cloud feature for enhanced operational oversight. It ensures that Microsoft personnel remote access to systems in defined regions such as EU+EFTA is monitored by authorized European-resident personnel. Microsoft logs those access sessions in a tamper-evident ledger that uses Azure Confidential Ledger.
+[Data Guardian](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/data-guardian) provides trusted-partner oversight of qualifying Microsoft engineer access to in-scope EU and EFTA production systems. Authorized EU-resident partner personnel monitor access. Production Touch Ledger provides tamper-evident records through Azure Confidential Ledger.
 
 At Level 100, treat Data Guardian as an oversight and evidence concept. It answers the question, "Who watches Microsoft operational access, and where is the access record kept?"
 
@@ -40,9 +40,9 @@ Key custody is one way to reduce reliance on provider access. Microsoft describe
 
 ### Managed HSM External Key Management
 
-[Managed HSM external key management is in preview](https://learn.microsoft.com/azure/key-vault/managed-hsm/external-key-management-overview). It keeps the Key Encryption Key in a customer-owned and customer-operated HSM outside Microsoft infrastructure. Managed HSM delegates wrap and unwrap operations to that external HSM through a customer-run EKM Proxy.
+[Managed HSM external key management is generally available](https://learn.microsoft.com/azure/key-vault/managed-hsm/external-key-management-overview). It keeps the Key Encryption Key in a customer-owned and customer-operated HSM outside Microsoft infrastructure. Managed HSM delegates wrap and unwrap operations to that external HSM through a customer-run EKM Proxy.
 
-Microsoft calls external key management a last-resort, gated option for organizations with a hard legal or contractual mandate. The preview supports wrap and unwrap only, has no SLA for external keys or the proxy, requires Microsoft account team enablement, and excludes Azure Government and Azure operated by 21Vianet during preview.
+[Managed HSM EKM is GA](https://learn.microsoft.com/azure/key-vault/managed-hsm/external-key-management-overview) and available to all customers after subscription registration of `Microsoft.KeyVault/MHSM_EKM`, with automatic approval. It supports wrap and unwrap, not signing or Secure Key Release. Microsoft's service boundary has SLA coverage, but customer-operated external components aren't covered end to end. Azure Government and Azure China remain excluded.
 
 ## Confidential computing
 
@@ -52,7 +52,7 @@ For operational sovereignty, confidential computing reduces the need to trust pl
 
 ## Sovereign Control Panel
 
-[Sovereign Control Panel](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/sovereign-control-panel) is the current name for Regulated Environment Management. Microsoft Learn states that "Regulated Environment Management (REM) is now Sovereign Control Panel (SCP)."
+[Sovereign Control Panel](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/sovereign-control-panel) is in public preview. It assesses selected subscriptions or management groups using non-enforcing policy assignments. Selecting controls doesn't enforce resource configuration.
 
 SCP gives Azure customers one place to discover, control, and act on sovereignty posture:
 
@@ -60,7 +60,7 @@ SCP gives Azure customers one place to discover, control, and act on sovereignty
 - Control required sovereignty rules.
 - Act on sovereign risk and remediate resources that drift from the expected state.
 
-SCP combines Azure Policy evaluations with direct resource configuration reads. That matters because sovereignty evidence is not limited to policy aliases.
+[SCP reports aren't real-time](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/sovereign-control-panel). Use the assessment as evidence within its documented coverage, not as proof that controls are enforced or disaster recovery works.
 
 ## Sources
 

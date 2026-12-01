@@ -1,7 +1,7 @@
 ---
 title: "Azure Local knowledge check"
 description: "Check your understanding of current Azure Local facts, including release cadence, scale limits, connected operations, disconnected operations, hardware, and billing."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 6
 ---
@@ -51,7 +51,7 @@ Which deployment type and scale pairing is correct?
 
 <KnowledgeCheck answer="A" reference="/level-100/module-03-azure-local/azure-local-architecture/">
 
-A is correct because hyperconverged deployments support one to 16 machines. B is wrong because disaggregated deployments support up to 64 machines. C is wrong because multi-rack deployments scale up to 128 nodes per instance. D is wrong because small form factor is a connected deployment type in the current deployment guide, while disconnected operations apply to hyperconverged and disaggregated paths.
+A is correct because hyperconverged deployments support one to 16 machines. B is wrong because disaggregated deployments support up to 64 machines. C is wrong because multi-rack deployments scale to hundreds of machines per instance. D is wrong because small form factor is a connected deployment type in the current deployment guide, while disconnected operations apply to hyperconverged and disaggregated paths.
 
 </KnowledgeCheck>
 
@@ -66,7 +66,7 @@ What does "thousands of nodes" mean in current Azure Local sovereignty content?
 
 <KnowledgeCheck answer="D" reference="/level-100/module-03-azure-local/azure-local-architecture/">
 
-D is correct because the thousands wording describes fleet scale across a sovereign environment. A is wrong because hyperconverged is limited to 16 machines. B is wrong because disaggregated is limited to 64 machines. C is wrong because multi-rack is limited to 128 nodes per instance.
+D is correct because the thousands wording describes fleet scale across a sovereign environment. A is wrong because hyperconverged is limited to 16 machines. B is wrong because disaggregated is limited to 64 machines. C is wrong because multi-rack is documented at hundreds of machines per instance, not thousands.
 
 </KnowledgeCheck>
 
@@ -90,13 +90,13 @@ A is correct because connected operations support intermittent disconnections up
 Which statement correctly describes disconnected operations?
 
 - A) Disconnected operations are preview for Azure Local 2602 or later.
-- B) Disconnected operations are generally available for Azure Local 2602 or later, but AKS under disconnected operations is preview.
+- B) Disconnected operations are generally available for Azure Local 2602 or later, and disconnected AKS is GA from release 2609.
 - C) Disconnected operations work only with multi-rack deployments.
 - D) Disconnected operations need no special hardware planning.
 
 <KnowledgeCheck answer="B" reference="/level-100/module-03-azure-local/azure-local-disconnected-mode/">
 
-B is correct because disconnected operations are available for Azure Local 2602 or later, while AKS on Azure Local with disconnected operations is preview. A is wrong because the platform feature is now available. C is wrong because disconnected operations are supported for hyperconverged and disaggregated paths, not multi-rack. D is wrong because a dedicated management cluster and supported Premier hardware are required.
+B is correct because disconnected operations are available for Azure Local 2602 or later, and disconnected AKS is GA from release 2609. A is wrong because the platform feature is now available. C is wrong because disconnected operations are supported for hyperconverged and disaggregated paths, not multi-rack. D is wrong because a dedicated management cluster and supported Premier hardware are required. See the [2609 release notes](https://learn.microsoft.com/azure/azure-local/manage/disconnected-operations-whats-new#features-and-improvements-in-2609).
 
 </KnowledgeCheck>
 
@@ -160,7 +160,13 @@ A is correct because Azure Local VMs enabled by Azure Arc have lifecycle managem
 
 </KnowledgeCheck>
 
+Current [Azure Local scalability guidance](https://learn.microsoft.com/azure/azure-local/scalability-deployments#multi-rack-deployments) describes hundreds of machines per multi-rack instance. Size the validated deployment rather than carrying forward the older 128-node planning figure.
+
 ## Sources
+
+- [Disconnected operations whats new](https://learn.microsoft.com/azure/azure-local/manage/disconnected-operations-whats-new)
+
+- [Scalability deployments](https://learn.microsoft.com/azure/azure-local/scalability-deployments)
 
 - [What are hyperconverged deployments of Azure Local?](https://learn.microsoft.com/azure/azure-local/overview/hyperconverged-overview?view=azloc-2609)
 - [Azure Local release information](https://learn.microsoft.com/azure/azure-local/release-information-23h2?view=azloc-2609)

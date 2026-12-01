@@ -1,7 +1,7 @@
 ---
 title: "Knowledge check: Sovereign Private Cloud stack"
 description: "Check your ability to design Azure Local, disconnected operations, Microsoft 365 Local, GitHub Enterprise Local, Foundry Local, and Agentic Retrieval scenarios."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 99
 ---
@@ -102,16 +102,16 @@ B is correct because Learn lists an eligible Microsoft agreement and Standard or
 
 ## Question 7: Classify AKS disconnected status
 
-A proposal says Azure Local disconnected operations are available, so AKS enabled by Arc for Azure Local in disconnected operations is also generally available. What should you change?
+A proposal infers that every disconnected service is GA because the platform is GA. What should you change?
 
 - A) Leave it because all supported services have the same status.
-- B) State that AKS enabled by Arc for Azure Local in disconnected operations is preview.
+- B) Cite disconnected AKS GA from 2609, but check each other service's status separately.
 - C) Remove all Kubernetes support from the design.
 - D) Replace AKS with Microsoft 365 Local.
 
 <KnowledgeCheck answer="B" reference="/level-200/module-07-sovereign-private-cloud-stack/disconnected-operations-design/">
 
-B is correct because the disconnected operations supported-services table labels Azure Kubernetes Service enabled by Arc for Azure Local as preview. A is wrong because service status varies inside the supported-services table. C is wrong because preview does not mean unavailable, but it changes risk and approval language. D is wrong because Microsoft 365 Local is a productivity workload, not a Kubernetes replacement.
+B is correct because [disconnected AKS is GA from 2609](https://learn.microsoft.com/azure/azure-local/manage/disconnected-operations-whats-new#features-and-improvements-in-2609), while disconnected Agents and Tools remains in preview. A wrongly transfers status between services. C removes supported Kubernetes. D substitutes a productivity stack for Kubernetes.
 
 </KnowledgeCheck>
 
@@ -141,26 +141,28 @@ A team wants local model inference and also wants indexed private documents, vec
 
 <KnowledgeCheck answer="A" reference="/level-200/module-07-sovereign-private-cloud-stack/private-cloud-stack-architecture/">
 
-A is correct because Foundry Local on Azure Local provides local inference, while Agentic Retrieval provides the local knowledge and agentic RAG layer. B is wrong because Microsoft renamed Edge RAG enabled by Azure Arc to Agentic Retrieval in June 2026. C is wrong because Microsoft 365 Local and GitHub Enterprise Local serve productivity and developer-platform scenarios. D is wrong because those are public-cloud boundary and governance concepts, not AI runtime components.
+A is correct: Foundry Local provides inference; Agents and Tools provides retrieval and agents. [Agentic Retrieval is the retrieval component](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/overview), not the extension's new name. B uses the former product name. C and D assign unrelated components to AI runtime roles.
 
 </KnowledgeCheck>
 
 ## Question 10: State GitHub Enterprise Local status
 
-A draft architecture says GitHub Enterprise Local is a generally available workload because it appears in the Azure Local deployment-type table. What should the final text say?
+Which status and hosting statement matches the current GitHub Enterprise Local documentation?
 
-- A) GitHub Enterprise Local is preview and runs GitHub Enterprise Server on Azure Local infrastructure.
+- A) GitHub Enterprise Local is generally available and runs GitHub Enterprise Server on Azure Local infrastructure.
 - B) GitHub Enterprise Local is retired and should not be mentioned.
 - C) GitHub Enterprise Local is only a cloud-hosted GitHub.com feature.
 - D) GitHub Enterprise Local is the same workload as Microsoft 365 Local.
 
 <KnowledgeCheck answer="A" reference="/level-200/module-07-sovereign-private-cloud-stack/private-cloud-stack-architecture/">
 
-A is correct because the GitHub Enterprise Local Learn page labels the capability as preview and describes it as running GitHub Enterprise Server on Azure Local. B is wrong because the Learn page is current and describes the capability. C is wrong because Learn describes a self-hosted DevOps platform on customer-owned infrastructure. D is wrong because Microsoft 365 Local is the productivity workload stack.
+A is correct according to the [GitHub Enterprise Local overview](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview). B invents a retirement. C gives the wrong hosting model. D confuses developer and productivity workloads.
 
 </KnowledgeCheck>
 
 ## Sources
+
+- [What's new in disconnected operations](https://learn.microsoft.com/azure/azure-local/manage/disconnected-operations-whats-new)
 
 - [What is Sovereign Private Cloud?](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/overview/sovereign-private-cloud)
 - [Connected operations overview](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/azure-local/connected-operations-overview)

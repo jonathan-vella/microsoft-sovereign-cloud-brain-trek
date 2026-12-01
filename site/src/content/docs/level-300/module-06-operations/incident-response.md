@@ -1,7 +1,7 @@
 ---
 title: "Incident response"
 description: "Run incident response for sovereign estates with Sentinel, Defender XDR, regulatory triggers, and controlled Microsoft support access."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 2
 ---
@@ -69,7 +69,7 @@ Customer Lockbox applies when Microsoft needs access to customer data for suppor
 
 Customer Lockbox does not trigger for external legal demands for data and has rare emergency exclusions. Do not tell customers that Lockbox covers every access path. Instead, document whether the affected service is in the supported-services list and whether the support case requires access to customer data.
 
-Data Guardian is a Sovereign Public Cloud feature that applies enhanced operational oversight and control for remote access by Microsoft personnel to systems in defined regions such as EU plus EFTA. Authorized European-resident Microsoft personnel monitor access, and all such access is logged to a tamper-evident ledger that uses Azure Confidential Ledger. Use Data Guardian as an operational oversight control; use Customer Lockbox as the customer approval workflow for supported customer-data access.
+Data Guardian uses authorized EU-resident trusted-partner personnel to monitor qualifying Microsoft remote access to in-scope EU and EFTA production systems. Production Touch Ledger records qualifying access through Azure Confidential Ledger. Confirm rollout and system coverage; this isn't blanket customer approval of every session ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/data-guardian)). Use Customer Lockbox for eligible customer-data access approval.
 
 ## Azure Local incident specifics
 

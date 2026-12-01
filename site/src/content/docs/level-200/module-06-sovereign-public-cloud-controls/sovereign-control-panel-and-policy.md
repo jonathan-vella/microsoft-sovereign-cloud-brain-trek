@@ -1,14 +1,14 @@
 ---
 title: "Sovereign Control Panel and policy"
 description: "Use Sovereign Control Panel and Azure Policy initiatives to evaluate, enforce, and prove sovereignty posture in Azure."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 5
 ---
 
 Sovereign controls need evidence. Sovereign Control Panel helps teams discover and act on sovereignty posture, while Azure Policy initiatives audit or enforce resource configuration. Use both. Sovereign Control Panel gives posture visibility. Azure Policy gives control at management group, subscription, or resource group scope.
 
-Microsoft Learn states that Regulated Environment Management is now Sovereign Control Panel ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/sovereign-control-panel)). Use the current name in designs and migration notes.
+Sovereign Control Panel is in public preview. It is a global service hosted in Sweden, where view data and metadata are stored; the preview focuses on European regions ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/sovereign-control-panel)).
 
 ## Sovereign Control Panel
 
@@ -16,13 +16,13 @@ Sovereign Control Panel is a unified Azure portal experience for viewing, managi
 
 | SCP function | What it does | Design use |
 |---|---|---|
-| Discover | Measures posture with a read-only evidence view across residency, confidentiality, operational sovereignty, and continuity | Establish the starting state and prepare audit evidence |
-| Control | Sets and enforces required controls, including customer sovereignty rules | Translate requirements into rules and guardrails |
-| Act | Prioritizes sovereign risk and helps remediate resources that drift from the expected state | Triage exceptions and track remediation |
+| Discover | Assesses selected subscriptions or management groups for residency, encryption, network, and continuity posture | Establish the starting state and prepare evidence |
+| Control | Selects controls for assessment using non-enforcing policy assignments | Define what the view evaluates, not what deployments must enforce |
+| Act | Offers preview remediation for eligible primary-resource data residency findings | Review each supported change before applying it |
 
-SCP combines Azure Policy evaluations with direct resource configuration reads, so it is not limited to coverage exposed by Azure Policy aliases ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/sovereign-control-panel)). That distinction matters when auditors ask whether the posture view is only a policy assertion. SCP can read configuration signals directly and correlate them with policy results.
+Selecting controls doesn't enforce resource configuration. Reports aren't real-time, and linked data copies are assessment-only. Existing view scope and controls can't be edited; create a replacement view ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/sovereign-control-panel)).
 
-Microsoft Learn says typical SCP users include governments and regulated industries that need to align resources with local laws and policy frameworks, including the EU SEAL framework ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/sovereign-control-panel)).
+Continuity assessment doesn't move resources, configure disaster recovery, or prove workload recovery. The preview doesn't report RTO, RPO, or outage duration. Keep recovery design and testing separate ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/sovereign-control-panel)).
 
 ## Azure Policy sovereignty initiatives
 
@@ -62,7 +62,7 @@ Azure Policy can deny, audit, deploy, or remediate configuration. SCP turns sove
 | Require CMK or Managed HSM where supported | Assign audit or deny policy after service validation | Show key-control posture across resources |
 | Require confidential compute SKUs | Assign preview encryption-in-use initiatives where the SKU set fits the workload | Show Level 3 posture and remediation priority |
 | Review exceptions | Use exemptions with expiration and justification | Show risk, owner, and remediation state |
-| Prepare audit evidence | Export compliance state and assignment metadata | Use SCP posture views and direct configuration evidence |
+| Prepare audit evidence | Export compliance state and assignment metadata | Use timestamped SCP posture reports within preview coverage |
 
 Use policy progressively. Start in audit mode when the initiative is preview, service coverage is incomplete, or the resource estate has unknown exceptions. Move to deny after you validate false positives, remediation paths, and emergency change handling.
 
@@ -77,7 +77,7 @@ Sovereign Landing Zone applies policy-as-code and management group structure for
 - Assign at the right scope. Management group scope is common for shared sovereignty controls. Subscription or resource group scope may be better for exceptions or phased rollout.
 - Decide audit or deny. Deny can block deployments. Use audit first if service behavior or exceptions are not yet understood.
 - Add exemptions with expiration. Every exception needs owner, justification, review date, and compensating control.
-- Use SCP for evidence. SCP can combine policy state and direct resource configuration reads, which helps with posture review.
+- Use SCP for assessment evidence. Record the view scope, selected controls, report time, and preview limitations.
 - Keep names exact. Do not invent initiatives or rename official built-ins.
 
 ## Sources

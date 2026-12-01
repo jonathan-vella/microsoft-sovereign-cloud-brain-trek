@@ -1,7 +1,7 @@
 ---
 title: Glossary
 description: "Definitions for current Microsoft Sovereign Cloud, Azure Local, Azure Arc, security, compliance, and AI terms."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 2
 ---
@@ -12,7 +12,7 @@ This glossary defines terms used across the Microsoft Sovereign Cloud Brain Trek
 
 ### Agentic Retrieval
 
-Agentic Retrieval (formerly Edge RAG) is the [preview](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/overview) Azure Arc-enabled Kubernetes extension in Agents and Tools with Foundry Local for local agentic RAG over on-premises data. Microsoft documented the rename in the [June 2026 release](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/whats-new#june-2026). See [Foundry Local in production](/level-300/module-04-foundry-local-production/).
+Agentic Retrieval is the retrieval and grounding component of [Agents and Tools with Foundry Local](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/overview), formerly Edge RAG. The platform is GA, while Agent Service and disconnected operations remain in preview ([release notes](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/whats-new#november-2026)). See [Foundry Local in production](/level-300/module-04-foundry-local-production/).
 
 ### Air-gapped
 
@@ -80,7 +80,7 @@ Customer Lockbox is an approval workflow for Microsoft support access to custome
 
 ### Data Guardian
 
-Data Guardian is a Sovereign Public Cloud capability for enhanced operational oversight. It requires Microsoft personnel access in defined regions such as EU and EFTA to be monitored by authorized European-resident personnel and logged in a tamper-evident ledger.
+Data Guardian provides trusted-partner oversight of qualifying Microsoft remote access to in-scope EU and EFTA production systems. Authorized EU-resident partner personnel monitor access, and Production Touch Ledger supplies tamper-evident records ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/data-guardian)).
 
 ### Data residency
 
@@ -96,7 +96,7 @@ Digital sovereignty is the ability of an organization, government, or jurisdicti
 
 ### Disconnected operations
 
-Disconnected operations for Azure Local let approved customers deploy and manage Azure Local instances without a connection to the Azure public cloud by using a local control plane. Azure Local disconnected operations require Azure Local 2602 or later, while AKS under disconnected operations remains [preview](https://learn.microsoft.com/azure/azure-local/manage/disconnected-operations-overview). See [Azure Local disconnected operations](/level-300/module-01-azure-local-advanced/azure-local-disconnected-operations/).
+Disconnected operations for Azure Local let approved customers deploy and manage Azure Local instances without a connection to the Azure public cloud by using a local control plane. Azure Local disconnected operations require Azure Local 2602 or later, and [disconnected AKS is GA from release 2609](https://learn.microsoft.com/azure/azure-local/manage/disconnected-operations-whats-new#features-and-improvements-in-2609). See [Azure Local disconnected operations](/level-300/module-01-azure-local-advanced/azure-local-disconnected-operations/).
 
 ### DORA
 
@@ -118,7 +118,7 @@ The EU Data Boundary is a defined boundary where Microsoft commits to store and 
 
 ### External Key Management (EKM)
 
-External Key Management means encryption keys are generated, stored, and managed outside cloud infrastructure while protecting cloud data. Managed HSM External Key Management is [in preview](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/external-key-management) and delegates wrap and unwrap operations to a customer-run EKM Proxy.
+External Key Management means encryption keys are generated, stored, and managed outside cloud infrastructure while protecting cloud data. Managed HSM External Key Management is [generally available](https://learn.microsoft.com/azure/key-vault/managed-hsm/external-key-management-overview) and delegates wrap and unwrap operations to a customer-run EKM Proxy.
 
 ## F
 
@@ -128,7 +128,7 @@ FedRAMP is the US Federal Risk and Authorization Management Program for cloud pr
 
 ### Foundry Local
 
-Foundry Local on Azure Local is a [preview](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview) Arc-enabled Kubernetes extension for local AI inference on Azure Local. It is the recommended local language model endpoint for Agentic Retrieval. See [Foundry Local in production](/level-300/module-04-foundry-local-production/).
+Foundry Local on Azure Local is an [Arc-enabled Kubernetes extension](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview) for local AI inference on Azure Local. It is the recommended local language model endpoint for Agentic Retrieval. See [Foundry Local in production](/level-300/module-04-foundry-local-production/).
 
 ## G
 
@@ -138,7 +138,7 @@ GDPR is the European Union General Data Protection Regulation. In sovereign clou
 
 ### GitHub Enterprise Local
 
-GitHub Enterprise Local is a [preview](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview) solution for running GitHub Enterprise Server on Azure Local infrastructure. It targets regulated environments that need local repositories, local CI/CD, and disconnected operations.
+GitHub Enterprise Local is a [generally available](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview) solution for running GitHub Enterprise Server on Azure Local infrastructure. It targets regulated environments that need local repositories, local CI/CD, and disconnected operations.
 
 ### GitOps
 
@@ -262,7 +262,7 @@ Retrieval-Augmented Generation, or RAG, combines retrieval from external knowled
 
 ### Sovereign Control Panel
 
-Sovereign Control Panel is the current name for Regulated Environment Management. Microsoft Learn states that [Regulated Environment Management is now Sovereign Control Panel](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/sovereign-control-panel), and describes a Discover, Control, and Act operating model.
+[Sovereign Control Panel is in public preview](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/sovereign-control-panel). It assesses residency, encryption, network, and continuity posture through non-enforcing policy assignments. Preview remediation covers eligible primary-resource residency findings; linked copies are assessment-only.
 
 ### Sovereign controls
 
@@ -274,7 +274,7 @@ Sovereign Landing Zone is a variant of Azure landing zone architecture for sover
 
 ### Sovereign Private Cloud
 
-Sovereign Private Cloud is the Microsoft deployment model for customer-controlled or partner-operated private cloud environments. Microsoft Learn describes it as built on Azure Local, Microsoft 365 Local, GitHub Enterprise Local ([preview](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview)), and Foundry Local on Azure Local.
+Sovereign Private Cloud is the Microsoft deployment model for customer-controlled or partner-operated private cloud environments. Microsoft Learn describes it as built on Azure Local, Microsoft 365 Local, GitHub Enterprise Local ([generally available](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview)), and Foundry Local on Azure Local.
 
 ### Sovereign Public Cloud
 
@@ -314,6 +314,10 @@ Zero Trust is a security approach based on "never trust, always verify." Microso
 
 ## Sources
 
+- [What's new in disconnected operations](https://learn.microsoft.com/azure/azure-local/manage/disconnected-operations-whats-new)
+
+- [External key management overview](https://learn.microsoft.com/azure/key-vault/managed-hsm/external-key-management-overview)
+
 - [What is Microsoft Sovereign Cloud?](https://learn.microsoft.com/azure/azure-sovereign-clouds/microsoft-sovereign-cloud)
 - [What is Sovereign Public Cloud?](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/overview-sovereign-public-cloud)
 - [What is Sovereign Private Cloud?](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/overview/sovereign-private-cloud)
@@ -329,7 +333,7 @@ Zero Trust is a security approach based on "never trust, always verify." Microso
 - [Azure Arc overview](https://learn.microsoft.com/azure/azure-arc/overview)
 - [Release notes for Azure Arc-enabled data services](https://learn.microsoft.com/azure/azure-arc/data/release-notes)
 - [What is Microsoft 365 Local?](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/m365-local/microsoft-365-local-overview)
-- [What is GitHub Enterprise Local? (preview)](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview)
+- [What is GitHub Enterprise Local?](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/github-local/github-local-overview)
 - [What is Foundry Local on Azure Local?](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview)
 - [What is Agentic Retrieval in Agents and Tools with Foundry Local?](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/overview)
 - [What's new in Agentic Retrieval in Foundry Local](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/whats-new)

@@ -1,7 +1,7 @@
 ---
 title: Sovereign Public Cloud
 description: "Learn how Sovereign Public Cloud uses Azure public regions, policy, key control, access oversight, and posture tools for regulated workloads."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 2
 ---
@@ -14,13 +14,13 @@ The model does not create a separate cloud for each customer. Instead, it uses A
 
 Microsoft Learn lists four named Sovereign Public Cloud capabilities.
 
-**Data Guardian.** Data Guardian applies to Microsoft personnel remote access for EU and European Free Trade Association customers. Access is monitored by authorized European-resident staff and logged in a tamper-evident ledger built on Azure Confidential Ledger.
+**Data Guardian.** Authorized EU-resident trusted-partner personnel monitor qualifying Microsoft engineer remote access to in-scope EU and EFTA production systems. Production Touch Ledger provides tamper-evident logging through Azure Confidential Ledger ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/data-guardian)).
 
-**External Key Management.** The name covers two related key-control patterns. [Managed HSM key sovereignty is generally available](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/external-key-management) and gives customers a single-tenant FIPS 140-3 Level 3 HSM with customer-controlled security domains. Managed HSM External Key Management is a separate [preview capability](https://learn.microsoft.com/azure/key-vault/managed-hsm/external-key-management-overview) where the key-encryption key stays outside Microsoft through a customer-run EKM Proxy.
+**External Key Management.** The name covers two related key-control patterns. [Managed HSM key sovereignty is generally available](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/external-key-management) and gives customers a single-tenant FIPS 140-3 Level 3 HSM with customer-controlled security domains. Managed HSM External Key Management is a separate [generally available capability](https://learn.microsoft.com/azure/key-vault/managed-hsm/external-key-management-overview) where the key-encryption key stays outside Microsoft through a customer-run EKM Proxy.
 
 **Azure confidential computing.** Confidential computing protects data in use by running workloads in hardware-based trusted execution environments. Current Azure offerings include generally available confidential VM families, confidential AKS worker nodes, and confidential containers on Azure Container Instances.
 
-**Sovereign Control Panel.** Sovereign Control Panel is the current name for Regulated Environment Management. [Microsoft Learn states that REM is now SCP](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/sovereign-control-panel). SCP uses a Discover, Control, Act operating model and combines Azure Policy evaluation with direct resource configuration reads.
+**Sovereign Control Panel.** [SCP is in public preview](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/sovereign-control-panel). It assesses sovereignty posture across selected subscriptions or management groups. Its policy assignments are non-enforcing; eligible primary-resource data-residency remediation is a separate preview workflow.
 
 ## Customer Lockbox
 

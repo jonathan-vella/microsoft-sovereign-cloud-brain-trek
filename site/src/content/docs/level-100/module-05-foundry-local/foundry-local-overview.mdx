@@ -1,16 +1,16 @@
 ---
 title: "Foundry Local overview"
 description: "See how Foundry Local on Azure Local and Agentic Retrieval run model inference and grounded retrieval on Azure Local."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 2
 ---
 
 import DiagramContainer from "~/components/DiagramContainer.astro";
 
-Foundry Local on Azure Local is the model inference service in the Foundry Local family. It runs AI models on an Arc-enabled Kubernetes cluster on Azure Local and is installed as an Azure Arc extension. Foundry Local on Azure Local is in preview and deployment is request-only during preview ([source](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview)).
+Foundry Local on Azure Local is the model inference service in the Foundry Local family. It runs AI models on an Arc-enabled Kubernetes cluster on Azure Local and is installed as an Azure Arc extension. Use the current Foundry Local deployment prerequisites rather than the former request-only preview process ([source](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview)).
 
-Agentic Retrieval in Foundry Local is the retrieval and agent platform in the same family. It was called Edge RAG enabled by Azure Arc until the June 2026 release renamed it and added an agentic layer ([source](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/whats-new#june-2026)). Agentic Retrieval in Foundry Local is also in preview ([source](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/overview)).
+Agents and Tools with Foundry Local is the separate retrieval and agent platform, formerly Edge RAG. Agentic Retrieval is its retrieval component. The platform became GA in November 2026, while Agent Service, managed knowledge-base connections, SQL sources, and disconnected operations remain in preview ([release notes](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/whats-new#november-2026)).
 
 Together, the two extensions support a [Sovereign Private Cloud](/level-100/module-02-cloud-models/sovereign-private-cloud/) pattern. Model inference, retrieval, embeddings, collections, agent state, and chat conversations can run on infrastructure the organization operates in its own environment.
 
@@ -18,7 +18,7 @@ Together, the two extensions support a [Sovereign Private Cloud](/level-100/modu
 
 ```mermaid
 graph TB
-  Users[Users and apps] --> AR[Agentic Retrieval extension]
+  Users[Users and apps] --> AR[Agents and Tools extension]
   AR --> Collections[(Collections and local sources)]
   AR --> FL[Foundry Local extension]
   FL --> Models[Model deployments]

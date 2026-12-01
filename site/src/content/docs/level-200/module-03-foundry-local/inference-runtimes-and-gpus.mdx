@@ -1,14 +1,14 @@
 ---
 title: "Inference runtimes and GPUs"
 description: "Compare Foundry Local inference runtimes, supported NVIDIA GPUs, multi-GPU options, and routing choices for Azure Local."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 4
 ---
 
 import DiagramContainer from "~/components/DiagramContainer.astro";
 
-Foundry Local runtime choice controls hardware, model format, throughput, and operational risk. The service is in preview, and GPU support is limited to documented NVIDIA DDA-passthrough SKUs. AMD GPUs are not supported ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/concept-requirements#gpu-requirements)).
+Foundry Local runtime choice controls hardware, model format, throughput, and operational risk. GPU support includes documented NVIDIA DDA-passthrough SKUs and preview ARM64 support tested on Jetson Thor ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/concept-requirements#arm64-workload-support)). AMD GPUs are not supported ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/concept-requirements#gpu-requirements)).
 
 <DiagramContainer title="Runtime and routing path" defaultOpen>
 
@@ -28,7 +28,7 @@ flowchart LR
 
 ## Runtime decision table
 
-Foundry Local supports ONNX Runtime through ONNX-GenAI and vLLM for generative workloads. Catalog models declare their runtime. Custom models can set runtime in the `ModelDeployment` spec, with `onnx-genai` as the default ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/concept-inference-runtimes#how-the-runtime-is-selected)).
+Foundry Local supports ONNX Runtime through ONNX-GenAI and vLLM for generative workloads. Catalog models declare their runtime. Registered BYO models determine runtime and compute; inline BYO generative deployments must explicitly set both ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/concept-inference-runtimes#how-the-runtime-is-selected)).
 
 | Requirement | Choose ONNX Runtime | Choose vLLM |
 | --- | --- | --- |
@@ -52,7 +52,7 @@ Foundry Local GPU workloads require NVIDIA GPUs exposed through DDA passthrough 
 | Kubernetes scheduling | Install CUDA drivers and the NVIDIA Kubernetes device plugin on GPU nodes. |
 | Model fit | Compare model memory, context length, and replica count with available VRAM. |
 | Isolation | Use a separate GPU node pool when inference and embedding workloads have different scaling patterns. |
-| Unsupported hardware | Do not plan AMD GPUs for Foundry Local preview deployments. |
+| Unsupported hardware | Do not plan AMD GPUs for Foundry Local deployments. |
 
 Foundry Local validates GPU compatibility at deployment time and returns clear errors for insufficient resources ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/concept-requirements#gpu-requirements)). That validation catches many startup failures, but it does not replace load testing.
 
@@ -69,7 +69,7 @@ A production design should document:
 - The models allowed on each GPU pool.
 - The failure behavior when one GPU node is unavailable.
 
-For Agentic Retrieval, keep the embedding GPUs separate in your capacity model from the Foundry Local language-model GPU. Agentic Retrieval uses two GPUs for BGE-M3 and CLIP ViT-L/14. GPT-OSS-20B through Foundry Local needs its own GPU when used as the language model endpoint ([Learn](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/requirements#requirements-by-deployment-mode)).
+For Agentic Retrieval, keep the embedding GPUs separate in your capacity model from the Foundry Local language-model GPU. GPU processing uses two embedding GPUs for BGE-M3 and CLIP; CPU processing uses none. GPT-OSS-20B through Foundry Local needs its own GPU when used as the language model endpoint ([Learn](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/requirements#requirements-by-deployment-mode)).
 
 ## Multi-GPU model parallelism
 
@@ -98,12 +98,12 @@ Endpoint Picker is off for a single vLLM replica and on by default when replicas
 
 ## Sizing example
 
-A combined Agentic Retrieval deployment using GPT-OSS-20B through Foundry Local has at least three GPU roles:
+An indexed-source deployment using GPU processing and GPT-OSS-20B has these separate GPU roles. CPU processing needs no embedding GPUs:
 
 | Role | Component | Minimum from Learn | Sizing implication |
 | --- | --- | --- | --- |
-| Text embedding | Agentic Retrieval | One GPU for BGE-M3 | Required for combined and knowledge modes. |
-| Image embedding | Agentic Retrieval | One GPU for CLIP ViT-L/14 | Required for multimodal and image retrieval. |
+| Text embedding | Agentic Retrieval | One GPU for BGE-M3 | Required for GPU processing with indexing enabled. |
+| Image embedding | Agentic Retrieval | One GPU for CLIP ViT-L/14 | Used for image embeddings in GPU processing mode. |
 | Language model | Foundry Local | One NVIDIA GPU with at least 24 GB VRAM for GPT-OSS-20B | Use at least 48 GB VRAM for production guidance. |
 
 This table is not a full bill of materials. Add CPU workers, Gateway API, certificate management, model cache storage, and operations overhead before procurement.

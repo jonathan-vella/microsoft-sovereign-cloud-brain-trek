@@ -1,7 +1,7 @@
 ---
 title: "Azure Local hardware"
 description: "Learn the Azure Local hardware catalog categories, when Premier Solutions matter, and how to choose hardware for connected, disconnected, and workload-specific scenarios."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 5
 ---
@@ -41,7 +41,7 @@ Match hardware to the deployment type before you size individual machines.
 | Small branch or edge site | Consider hyperconverged or small form factor. Small form factor is connected mode only in the deployment type guide. |
 | Standard private cloud instance | Start with hyperconverged. It supports one to 16 machines and uses compute and storage on the same machines. |
 | Compute and storage grow separately | Consider disaggregated. It supports up to 64 machines with SAN-backed storage. |
-| Large datacenter footprint | Consider multi-rack. It is a connected deployment type for rack-scale environments, with up to 128 nodes per instance. |
+| Large datacenter footprint | Consider multi-rack. It is a connected deployment type for rack-scale environments, with hundreds of machines per instance. |
 | Fully disconnected operation | Plan Premier hardware, a dedicated management cluster, and separate workload clusters. |
 | Microsoft 365 Local | Use an Azure Local Premier Solution and a Microsoft 365 Local certified solution partner. |
 
@@ -66,7 +66,11 @@ The OEM license is purchased through hardware partners with Azure Local hardware
 
 Microsoft Learn warns that mixed-node scenarios with different hardware models, operating system versions, or billing models in one Azure Local instance are not supported ([source](https://learn.microsoft.com/azure/azure-local/oem-license?view=azloc-2609#mixed-node-scenarios)). Keep hardware and billing treatment consistent within an instance.
 
+Current [Azure Local scalability guidance](https://learn.microsoft.com/azure/azure-local/scalability-deployments#multi-rack-deployments) describes hundreds of machines per multi-rack instance. Size the validated deployment rather than carrying forward the older 128-node planning figure.
+
 ## Sources
+
+- [Scalability deployments](https://learn.microsoft.com/azure/azure-local/scalability-deployments)
 
 - [What are hyperconverged deployments of Azure Local?](https://learn.microsoft.com/azure/azure-local/overview/hyperconverged-overview?view=azloc-2609)
 - [Find your Azure Local deployment type](https://learn.microsoft.com/azure/azure-local/plan/find-your-deployment-type?view=azloc-2609)

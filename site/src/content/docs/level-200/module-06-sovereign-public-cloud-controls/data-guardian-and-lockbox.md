@@ -1,7 +1,7 @@
 ---
 title: "Data Guardian and Customer Lockbox"
 description: "Compare Data Guardian and Customer Lockbox for Microsoft remote access oversight, approval, logging, and service coverage."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 2
 ---
@@ -12,9 +12,9 @@ Use them together when the requirement includes both provider-operation oversigh
 
 ## Data Guardian
 
-Data Guardian is a Sovereign Public Cloud capability for operational sovereignty. Microsoft states that remote access by Microsoft personnel to systems in defined regions such as EU and EFTA is monitored by authorized European-resident personnel, and access is logged in a tamper-evident ledger ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/data-guardian)).
+Data Guardian provides trusted-partner oversight of qualifying Microsoft engineer remote access to in-scope EU and EFTA production systems. Authorized EU-resident personnel work for a trusted partner, not Microsoft. Confirm rollout and system scope before promising coverage ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/data-guardian)).
 
-The ledger uses Azure Confidential Ledger to write entries in a tamper-evident manner ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/data-guardian)). That matters for audit review because the control is not only a process statement. It produces evidence that a session occurred under monitored conditions.
+Production Touch Ledger is the named logging capability. It uses Azure Confidential Ledger for tamper-evident records of qualifying production access ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/public/data-guardian)).
 
 The conceptual flow has three steps:
 
@@ -49,7 +49,7 @@ Do not promise Customer Lockbox coverage at platform level. Confirm that the exa
 
 | Design question | Data Guardian | Customer Lockbox |
 |---|---|---|
-| Who is the approver? | Authorized regional Microsoft personnel monitor Microsoft access. | Customer-designated approvers approve or reject eligible requests. |
+| Who is the approver? | Authorized EU-resident trusted-partner personnel monitor qualifying access; this isn't customer approval. | Customer-designated approvers approve or reject eligible requests. |
 | What access problem does it address? | Regional oversight of Microsoft personnel remote access to sovereign systems. | Customer consent for eligible Microsoft access to customer data. |
 | What evidence does it produce? | Tamper-evident ledger entries for monitored sessions. | Customer Lockbox request logs, activity logs, Microsoft Entra audit logs, and support ticket context. |
 | Is it service-specific? | It applies to the defined Sovereign Public Cloud regions and systems Microsoft documents for the capability. | Yes. Microsoft publishes supported service lists and carve-outs. |

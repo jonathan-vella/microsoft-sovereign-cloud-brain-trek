@@ -1,18 +1,18 @@
 ---
 title: "Model lifecycle"
 description: "Manage Foundry Local model catalog sync, ModelDeployment rollout, evaluation, and disconnected model transfer on Azure Local."
-lastVerified: 2026-10-02
+lastVerified: 2026-12-01
 sidebar:
   order: 3
 ---
 
 import DiagramContainer from "~/components/DiagramContainer.astro";
 
-[Foundry Local on Azure Local is in preview](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview). Its model lifecycle is Kubernetes-native. You manage model metadata and model deployments through custom resources or the inference operator REST API, then the operator reconciles the desired state into Kubernetes resources.
+[Foundry Local on Azure Local](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview) has a Kubernetes-native model lifecycle. Manage model metadata and deployments through custom resources or the operator REST API; the operator reconciles the desired state.
 
 <DiagramContainer title="Foundry Local model lifecycle" defaultOpen>
 
-![Foundry Local model lifecycle: get a model from the catalog, an imported expansion pack, or your own OCI registry, cache it on the cluster, define Model and ModelDeployment resources, evaluate on the cluster, then serve through the gateway and monitor](/images/level-300/foundry-local-model-lifecycle-2026.svg)
+![Foundry Local model lifecycle: get a model from the catalog, an imported expansion pack, or your own OCI registry, cache it on the cluster, define Model and ModelDeployment resources, evaluate on the cluster, then serve through the gateway and monitor](/images/level-300/foundry-local-model-lifecycle-2026-12.svg)
 
 </DiagramContainer>
 
@@ -34,7 +34,7 @@ In disconnected environments, the transfer stage happens before deployment. You 
 
 Foundry Local uses a model catalog `ConfigMap` named `foundry-local-catalog`. The catalog-sync component populates it from the Azure AI Foundry catalog in connected deployments. It runs once at install through a Helm post-install hook and then daily through a Kubernetes CronJob. You can also trigger a manual sync.
 
-The catalog entry records model metadata such as alias, publisher, task, context length, supported compute types, and hardware-specific variants. When a `ModelDeployment` references a catalog model, the operator can perform lazy registration. It reads the catalog entry and creates a reusable `Model` resource if one does not already exist.
+Each catalog entry has a unique asset ID for its model version, runtime, and compute. Current catalog deployments reference `spec.model.assetId`; the old `spec.model.catalog` block is no longer accepted for new or migrated deployments ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/how-to-update-arc-extension)).
 
 Foundry Local supports two model sources:
 
@@ -43,7 +43,15 @@ Foundry Local supports two model sources:
 | Catalog | The operator resolves model metadata from the catalog `ConfigMap`, then caches artifacts locally before serving. | Use for Microsoft-supported catalog models such as Phi, Mistral, or GPT-OSS entries documented in the catalog. |
 | Custom | You define a `Model` resource that points to an OCI-compatible registry and credentials. | Use for fine-tuned, proprietary, or third-party models you package yourself. |
 
-For quick catalog deployments, Learn says you can skip creating a `Model` resource and reference the catalog model directly from `ModelDeployment`. For custom models, create a `Model` resource with the registry, repository, tag, and credential reference.
+Catalog deployments reference an asset ID directly. For registered BYO models, create a `Model` resource with registry and credential details. All ModelDeployments must reside in the operator release namespace, normally `foundry-local-operator`; client applications can run elsewhere in the cluster ([Learn](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/how-to-update-arc-extension)).
+
+## Upgrade to 2610
+
+The supported source version for an existing installation is `2609`. Upgrade earlier installations to `2609` first. Major upgrades are manual ([upgrade procedure](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/how-to-update-arc-extension)).
+
+Before upgrading, recreate ModelDeployments outside the operator namespace there with their referenced Models and secrets. Validate inference before deleting the old resources; Kubernetes can't move a resource by changing its namespace. Back up deployment YAML and pause GitOps.
+
+The upgrade automatically migrates catalog references to the newest compatible asset. It doesn't preserve `catalog.version` pins. BYO and existing asset-ID references are retained. Plan space and time for recaching and possible inference interruption, then update saved manifests with the resulting asset IDs before resuming GitOps. Migration validation failure can report a failed upgrade after release changes have begun; follow the documented recovery procedure rather than assuming nothing changed.
 
 ## ModelDeployment reconciliation
 
@@ -114,19 +122,15 @@ To add a model in disconnected mode, download the model expansion pack in a conn
 
 The lifecycle diagram's `EdgeArtifacts` stage means the local `edgeartifacts` container registry for expansion-pack assets and model artifacts. For bring-your-own models, Learn also supports a customer-managed OCI-compatible registry inside the disconnected environment. The operator's cache job then pulls from `edgeartifacts` or the customer-managed registry into the local model cache before pods load model files.
 
-## Agentic Retrieval evaluation boundary
+## Agent evaluation boundary
 
-Foundry Local model evaluation measures a model endpoint. Agentic Retrieval has its own multistep evaluation improvements in the [July 2026](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/whats-new#july-2026) release, which measure answer quality across conversation turns. Keep the two evaluation scopes separate:
+Foundry Local model evaluation measures a model endpoint. It doesn't establish the quality of an entire agent workflow. The [July 2026 release notes](https://learn.microsoft.com/azure/azure-arc/agents-tools-foundry-local/whats-new#july-2026) describe memory compaction and multistep conversation improvements, not a separate multistep evaluation service.
 
-| Evaluation scope | Measures | Owner |
-| --- | --- | --- |
-| Foundry Local model evaluation | Model response quality against test datasets and judge-model metrics. | Platform or model operations team. |
-| Agentic Retrieval multistep evaluation | Agentic answer quality across conversation turns. | RAG, prompt, and agent team. |
-
-Use both when Agentic Retrieval calls a Foundry Local endpoint. A model can score well on standalone questions while the agent flow still fails retrieval, tool selection, or context compaction.
+Test retrieval, tool selection, citations, and multi-turn conversations separately. A model can score well on standalone questions while the agent workflow still fails.
 
 ## Sources
 
+- [Update the Foundry Local Azure Arc extension](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/how-to-update-arc-extension)
 - [What is Foundry Local on Azure Local?](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/overview)
 - [Inference operator and model lifecycle in Foundry Local on Azure Local](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/concept-inference-operator)
 - [Deploy a catalog model on Foundry Local](https://learn.microsoft.com/azure/azure-sovereign-clouds/private/foundry-local/how-to-deploy-model)
